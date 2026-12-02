@@ -139,6 +139,10 @@ const money = cents => new Intl.NumberFormat('pt-BR',{style:'currency',currency:
 const quantities = Object.fromEntries(menu.map(product => [product.id,0]));
 const cart = () => Object.fromEntries(Object.entries(quantities).filter(([,value]) => value > 0));
 const total = items => menu.reduce((sum, product) => sum + (items[product.id] || 0) * product.cents, 0);
+const shopPath=database+'/bugedaDosDoces';
+const purchaseDate=new Intl.DateTimeFormat('pt-BR',{
+  timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'
+});
 const today = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
 let pending;
 function render(){
@@ -220,7 +224,7 @@ async function accountPath(registration){
   const bytes = new TextEncoder().encode('bugeda-dos-doces:v1:'+registration);
   const digest = await crypto.subtle.digest('SHA-256',bytes);
   const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2,'0')).join('');
-  return database+'/bugedaDosDoces/contas/'+hash;
+  return shopPath+'/contas/'+hash;
 }
 async function checkAccountPrivacy(){
   const response=await fetch(database+'/bugedaDosDoces/contas.json?shallow=true',{cache:'no-store',signal:AbortSignal.timeout(8000)});
@@ -289,6 +293,7 @@ $('creditForm').onsubmit = async event => {
 };
 $('accountDialog').addEventListener('close',() => {
   $('accountForm').reset();
+  $('accountForm').hidden=false;
   $('accountResult').replaceChildren();
 });
 $('accountForm').onsubmit = async event => {
@@ -300,6 +305,7 @@ $('accountForm').onsubmit = async event => {
     await checkAccountPrivacy();
     const url=await accountPath(form.elements.registration.value)+'.json';
     const data=await request(url);
+    form.hidden=true;
     const entries=Object.entries(data??{}).filter(([,order]) => order && !order.paid && !order.customerSettled && Number.isSafeInteger(order.total) && order.total>0 && /^\d{4}-\d{2}-\d{2}$/.test(order.due));
     const orders=entries.map(([,order]) => order);
     result.replaceChildren();
@@ -312,10 +318,15 @@ $('accountForm').onsubmit = async event => {
     orders.sort((a,b)=>a.due.localeCompare(b.due)).forEach(order=>{
       const row=document.createElement('div'), detail=document.createElement('div');
       row.className='debt';
-      row.textContent=money(order.total)+' · Acertar em '+order.due.split('-').reverse().join('/');
+      row.textContent=money(order.total);
+      const dates=document.createElement('div');
+      const date=new Date(order.createdAt);
+      const bought=Number.isFinite(date.getTime())?purchaseDate.format(date):'data e hora indisponíveis';
+      dates.className='muted';
+      dates.textContent='Compra em '+bought+' · Pagamento combinado para '+order.due.split('-').reverse().join('/');
       detail.className='muted';
       detail.textContent=menu.filter(product=>order.items?.[product.id]>0).map(product=>order.items[product.id]+' × '+product.name).join(' · ');
-      row.append(detail);
+      row.append(detail,dates);
       result.append(row);
     });
     const settle=document.createElement('button');
@@ -341,8 +352,20 @@ async function settleOrders(url,entries,outstanding){
   status.textContent='Registrando baixa…';
   try{
     await checkAccountPrivacy();
-    const updates=Object.fromEntries(entries.map(([id]) => [id+'/customerSettled',true]));
-    await request(url,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(updates)});
+    const accountId=url.slice((shopPath+'/contas/').length,-'.json'.length);
+    const updates=Object.fromEntries(entries.flatMap(([id,order]) => [
+      ['contas/'+accountId+'/'+id+'/customerSettled',true],
+      ['contasPagas/'+accountId+'/'+id,{
+        name:order.name,items:order.items,total:order.total,createdAt:order.createdAt,
+        due:order.due,settledAt:{'.sv':'timestamp'}
+      }]
+    ]));
+    try{
+      await request(shopPath+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(updates)});
+    }catch(error){
+      const current=await request(url).catch(() => null);
+      if(!entries.every(([id])=>current?.[id]?.customerSettled===true)) throw error;
+    }
     dialog.close();
     $('accountResult').textContent='Pedidos exibidos baixados. Consulte novamente para ver o saldo atualizado.';
     openPix(outstanding,true);
