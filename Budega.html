@@ -220,11 +220,18 @@ $('credit').onclick = () => {
   $('creditDialog').showModal();
 };
 $('account').onclick = () => $('accountDialog').showModal();
-async function accountPath(registration){
+const fields=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+function readableOrderKey(order,id){
+  const date=new Date(order.createdAt);
+  const when=Number.isFinite(date.getTime())?fields.format(date).replace(':','h'):'Data desconhecida';
+  const name=String(order.name??'Cliente').replace(/[.#$\[\]/\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,85)||'Cliente';
+  return when+' · '+name+' · '+id;
+}
+async function accountId(registration){
   const bytes = new TextEncoder().encode('bugeda-dos-doces:v1:'+registration);
   const digest = await crypto.subtle.digest('SHA-256',bytes);
   const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2,'0')).join('');
-  return shopPath+'/contas/'+hash;
+  return hash;
 }
 async function checkAccountPrivacy(){
   const response=await fetch(database+'/bugedaDosDoces/contas.json?shallow=true',{cache:'no-store',signal:AbortSignal.timeout(8000)});
@@ -236,6 +243,54 @@ async function request(url,options={}){
   const response = await fetch(url,{...options,cache:'no-store',signal:AbortSignal.timeout(12000)});
   if(!response.ok) throw new Error(String(response.status));
   return response.json();
+}
+const orderUrl=path=>shopPath+'/'+path.split('/').map(encodeURIComponent).join('/')+'.json';
+function forbidden(error){return ['401','403'].includes(error.message);}
+async function accountOrders(hash){
+  const oldPath='contas/'+hash;
+  const [legacy,index]=await Promise.all([
+    request(orderUrl(oldPath)),
+    request(orderUrl('indiceContas/'+hash)).catch(error=>{
+      if(!forbidden(error)) throw error;
+      return null;
+    })
+  ]);
+  const current=await Promise.all(Object.keys(index??{}).map(async key=>{
+    const path='contas/'+key;
+    return [path,await request(orderUrl(path))];
+  }));
+  return [...Object.entries(legacy??{}).map(([id,order])=>[oldPath+'/'+id,order]),...current];
+}
+async function createOrder(hash,id,order){
+  const key=readableOrderKey(order,id);
+  const path='contas/'+key;
+  try{
+    await request(shopPath+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      [path]:{...order,accountHash:hash},
+      ['indiceContas/'+hash+'/'+key]:true
+    })});
+    return;
+  }catch(error){
+    if(!forbidden(error)) throw error;
+    const existing=await request(orderUrl(path)).catch(readError=>{
+      if(!forbidden(readError)) throw readError;
+      return null;
+    });
+    if(existing?.accountHash===hash&&existing.createdAt===order.createdAt&&existing.total===order.total)return;
+  }
+  const url=orderUrl('contas/'+hash+'/'+id);
+  const {resumo,registroEngemasa,compraEm,...basic}=order;
+  for(const candidate of [order,{...basic,registroEngemasa,compraEm},basic]){
+    try{
+      await request(url,{method:'PUT',headers:{'Content-Type':'application/json','if-match':'null_etag'},body:JSON.stringify(candidate)});
+      return;
+    }catch(error){
+      if(!forbidden(error)&&error.message!=='412')throw error;
+      const saved=await request(url);
+      if(saved?.createdAt===order.createdAt&&saved.total===order.total)return;
+    }
+  }
+  throw new Error('403');
 }
 function busy(dialog, form, active){
   form.querySelector('button').disabled=active;
@@ -279,26 +334,7 @@ $('creditForm').onsubmit = async event => {
         }
       };
     }
-    const url=await accountPath(registration)+'/'+pending.id+'.json';
-    const saveOrder=order=>request(url,{method:'PUT',headers:{'Content-Type':'application/json','if-match':'null_etag'},body:JSON.stringify(order)});
-    try{
-      await saveOrder(pending.order);
-    }catch(error){
-      if(!['401','403','412'].includes(error.message)) throw error;
-      const saved=await request(url);
-      if(!saved && ['401','403'].includes(error.message)){
-        const {resumo,...previousOrder}=pending.order;
-        try{
-          await saveOrder(previousOrder);
-        }catch(previousError){
-          if(!['401','403'].includes(previousError.message)) throw previousError;
-          const {registroEngemasa,compraEm,...legacyOrder}=previousOrder;
-          await saveOrder(legacyOrder);
-        }
-      }else if(saved?.createdAt!==pending.order.createdAt || saved?.total!==pending.order.total){
-        throw error;
-      }
-    }
+    await createOrder(await accountId(registration),pending.id,pending.order);
     pending=undefined;
     Object.keys(quantities).forEach(id => {quantities[id]=0;});
     render();
@@ -328,10 +364,9 @@ $('accountForm').onsubmit = async event => {
   result.textContent='Consultando…';
   try{
     await checkAccountPrivacy();
-    const url=await accountPath(form.elements.registration.value)+'.json';
-    const data=await request(url);
+    const data=await accountOrders(await accountId(form.elements.registration.value));
     form.hidden=true;
-    const entries=Object.entries(data??{}).filter(([,order]) => order && !order.paid && !order.customerSettled && Number.isSafeInteger(order.total) && order.total>0 && /^\d{4}-\d{2}-\d{2}$/.test(order.due));
+    const entries=data.filter(([,order]) => order && !order.paid && !order.customerSettled && Number.isSafeInteger(order.total) && order.total>0 && /^\d{4}-\d{2}-\d{2}$/.test(order.due));
     const orders=entries.map(([,order]) => order);
     result.replaceChildren();
     if(!orders.length){result.textContent='Nenhuma compra em aberto para esse registro.';return;}
@@ -362,7 +397,7 @@ $('accountForm').onsubmit = async event => {
       $('settlementStatus').textContent='';
       $('settlementForm').onsubmit=event => {
         event.preventDefault();
-        void settleOrders(url,entries,outstanding);
+        void settleOrders(entries,outstanding);
       };
       $('settlementDialog').showModal();
     };
@@ -371,7 +406,7 @@ $('accountForm').onsubmit = async event => {
     result.textContent=error.message==='open-rules'?'A consulta será liberada após a configuração de privacidade do Firebase.':['401','403'].includes(error.message)?'O Firebase ainda não autorizou a consulta de fiado.':'Não foi possível consultar. Tente novamente.';
   }finally{busy($('accountDialog'),form,false);}
 };
-async function settleOrders(url,entries,outstanding){
+async function settleOrders(entries,outstanding){
   const dialog=$('settlementDialog'), form=$('settlementForm'), status=$('settlementStatus');
   busy(dialog,form,true);
   status.textContent='Registrando baixa…';
@@ -384,7 +419,7 @@ async function settleOrders(url,entries,outstanding){
         updates[id+'/resumo']=order.resumo+' · Acerto informado';
       }
     }
-    await request(url,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(updates)});
+    await request(shopPath+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(updates)});
     dialog.close();
     $('accountResult').textContent='Pedidos exibidos baixados. Consulte novamente para ver o saldo atualizado.';
     openPix(outstanding,true);
