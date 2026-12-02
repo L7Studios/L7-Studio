@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101011">
+<title>Budega dos Doces</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;color:#f8f4f1;background:#101011;--red:#ff656d;--line:#363033;--muted:#c8bbbd;--panel:#1b1819}
+*{box-sizing:border-box}
+body{margin:0}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit;transition:background .18s,border-color .18s}
+button:disabled{opacity:.43;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+main{max-width:1120px;margin:auto}
+main{padding:24px 24px 42px}
+.hero{display:grid;grid-template-columns:.94fr 1.06fr;overflow:hidden;border:1px solid #51343a;background:#231518;border-radius:20px}
+.hero-copy{display:grid;align-content:center;min-width:0;padding:clamp(24px,5vw,62px);background:radial-gradient(ellipse at left bottom,#491c23,transparent 82%)}
+.hero h1{font-size:clamp(3rem,7vw,6.25rem);line-height:.87;letter-spacing:-.087em;margin:0 0 19px;font-weight:900}
+.hero h1 span{color:var(--red)}
+.hero p{margin:0;max-width:28ch;color:#ecdee0}
+.hero-photo{position:relative;min-height:320px;overflow:hidden;background:#421b20}
+.hero-photo img{width:100%;height:100%;position:absolute;object-fit:cover;object-position:62% 52%;animation:photo-reveal .65s ease-out}
+@keyframes photo-reveal{from{opacity:.65;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+.pickup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 0;padding:0;border-block:1px solid var(--line);list-style:none}
+.pickup li{padding:12px 14px;border-inline-start:1px solid var(--line);font-size:.875rem;line-height:1.35;color:var(--muted)}
+.pickup li:first-child{border-inline-start:0;padding-inline-start:0}
+.pickup strong{display:block;color:#fff;font-size:.95rem;margin-bottom:4px}
+.section-title{margin:28px 0 13px}
+h2{font-size:1.45rem;line-height:1.2;letter-spacing:-.045em;margin:0;font-weight:850}
+.shop{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:25px;align-items:start}
+.products{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#171516}
+.product{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:13px 15px;border-inline-start:3px solid transparent}
+.product+.product{border-top:1px solid var(--line)}
+.product.is-selected{border-inline-start-color:var(--red);background:#261a1d}
+.product h3{font-size:1.04rem;margin:0;letter-spacing:-.015em;font-weight:780}
+.price{display:flex;align-items:baseline;gap:5px;color:var(--muted);font-size:.85rem}
+.price strong{color:#ff9296;font-weight:780;font-variant-numeric:tabular-nums}
+.step{display:flex;align-items:center;gap:3px}
+.step button,.close{width:44px;height:44px;border:1px solid #58454a;border-radius:10px;background:#292325;color:#fff;font-size:1.3rem}
+.step button:last-child{background:#3d2126;border-color:#8e4049}
+.step button:not(:disabled):hover,.close:hover{background:#632934}
+.step output{min-width:25px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.step output.changed{animation:count-pop .23s ease-out}
+@keyframes count-pop{50%{transform:scale(1.2);color:var(--red)}}
+.checkout{border:1px solid #57353b;border-radius:14px;background:linear-gradient(145deg,#27191d,#191617 66%);padding:18px}
+.checkout ul{padding:0;list-style:none;margin:12px 0;color:var(--muted)}
+.checkout li,.sum{display:flex;justify-content:space-between;gap:10px}
+.checkout li+li{margin-top:5px}
+.checkout li span:last-child,.sum strong{white-space:nowrap}
+.sum{align-items:center;border-top:1px solid var(--line);padding:12px 0 14px}
+.sum strong{color:var(--red);font-size:1.75rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.action{border:1px solid #65444a;border-radius:9px;background:#2e2325;padding:11px 14px;min-height:46px;font-weight:780;width:100%}
+.action+.action{margin-top:8px}
+.action:not(:disabled):hover{border-color:var(--red);background:#50252a}
+.primary{background:#bc2630;border-color:#dd424a;color:white}
+.primary:not(:disabled):hover{background:#a61a24}
+.plain{background:transparent}
+.trust{margin:17px 0 0;padding:12px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.trust strong{color:#f5e0e1}
+.muted{color:var(--muted)}
+dialog{border:1px solid #6a4149;border-radius:15px;background:var(--panel);color:inherit;width:min(470px,calc(100% - 28px));max-height:90dvh;padding:22px;box-shadow:0 15px 80px #000a}
+dialog::backdrop{background:#000b}
+.modal-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.close{flex-shrink:0}
+label{display:grid;gap:5px;margin:12px 0;font-weight:700}
+input{width:100%;min-width:0;border:1px solid #655258;border-radius:8px;padding:10px;color:inherit;background:#121112;min-height:44px}
+.big{font-weight:850;font-size:2rem;color:var(--red);margin:6px 0}
+.status{min-height:1.5em;margin:10px 0 0}
+.debt{border-top:1px solid var(--line);padding:10px 0}
+.debt div{overflow-wrap:anywhere}
+@media(max-width:700px){
+  main{padding:13px 12px 34px}
+  .hero{grid-template-columns:1fr;position:relative;min-height:266px;border-radius:16px;isolation:isolate}
+  .hero-copy{padding:23px 16px;align-content:end;background:linear-gradient(90deg,#211317f0 0%,#211317b8 45%,#21131719 90%),linear-gradient(0deg,#211317e8,transparent 70%)}
+  .hero h1{margin-bottom:12px}
+  .hero p{max-width:21ch}
+  .hero-photo{position:absolute;inset:0;z-index:-1;min-height:0}
+  .hero-photo img{object-position:60% 53%}
+  .pickup li{padding:9px 7px}
+  .shop{grid-template-columns:1fr;gap:14px}
+  .product{padding:9px 10px}
+  .section-title{margin-top:21px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}.hero-photo img,.step output.changed{animation:none}}
+.pickup{gap:8px;border:0;margin-top:12px}
+.pickup li,.pickup li:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:10px;padding:12px;border:1px solid #54343a;border-radius:11px;background:#21191b}
+.step-number{display:grid;place-items:center;background:#ff656d;color:#261316;border-radius:7px;width:27px;height:27px;font-size:.91rem;font-weight:900}
+.pickup strong{margin-top:2px}
+@media(max-width:700px){
+  .hero{min-height:224px}
+  .hero-copy{padding:19px 16px}
+  .hero p{max-width:27ch;font-size:.91rem}
+  .pickup{gap:6px}
+  .pickup li,.pickup li:first-child{display:block;padding:8px;font-size:.81rem}
+  .step-number{width:23px;height:23px;font-size:.8rem;margin-bottom:5px}
+}
+</style>
+<main>
+<section class="hero">
+  <div class="hero-copy"><h1>Budega<br><span>dos Doces</span></h1><p>Seu doce da pausa, na caixa de autoatendimento.</p></div>
+  <div class="hero-photo"><img src="caixa-doces.jpg" width="1280" height="853" fetchpriority="high" alt=""></div>
+</section>
+<ol class="pickup" aria-label="Como comprar">
+  <li><span class="step-number" aria-hidden="true">1</span><div><strong>Pegue</strong>Escolha seu doce na caixa.</div></li>
+  <li><span class="step-number" aria-hidden="true">2</span><div><strong>Marque</strong>Adicione aqui o que pegou.</div></li>
+  <li><span class="step-number" aria-hidden="true">3</span><div><strong>Acerte</strong>Pague por Pix ou registre o fiado.</div></li>
+</ol>
+<h2 class="section-title" id="catalogo">Cardápio</h2>
+<div class="shop">
+<section class="products" id="products" aria-labelledby="catalogo"></section>
+<section class="checkout" aria-labelledby="pedido"><h2 id="pedido">Seu pedido</h2><ul id="items"></ul><div class="sum"><span>Total</span><strong id="total" aria-live="polite"></strong></div>
+<button class="action primary" id="pay">Pagar agora (Pix)</button><button class="action" id="credit">Marcar (Fiado)</button><button class="action plain" id="account">Ver conta (Fiado)</button></section>
+</div>
+<p class="trust"><strong>A caixa funciona na confiança.</strong> Registre todos os doces que pegar e deixe a caixa organizada para o próximo colega.</p>
+</main>
+<dialog id="pix"><div class="modal-heading"><h2>Pagar com Pix</h2><button class="close" type="button" aria-label="Fechar">×</button></div><p><span id="pixLabel">Valor a pagar</span></p><p class="big" id="pixTotal"></p><p class="muted">Cole a chave no app do seu banco, digite o valor e confira o destinatário antes de confirmar.</p><label>Chave Pix<input id="pixKey" readonly></label><button class="action primary" id="copy">Copiar chave Pix</button><p class="muted" id="settlementNote" hidden>Baixa registrada na loja. Use o valor e a chave acima para fazer o Pix no seu banco.</p><p class="status" id="pixStatus" role="status"></p></dialog>
+<dialog id="creditDialog"><div class="modal-heading"><h2>Marcar fiado</h2><button class="close" type="button" aria-label="Fechar">×</button></div><p class="big" id="creditTotal"></p>
+<form id="creditForm"><label>Nome e sobrenome<input name="name" autocomplete="name" required maxlength="100"></label><label>Registro Engemasa<input name="registration" type="text" inputmode="numeric" pattern="[0-9]{1,32}" maxlength="32" autocomplete="off" required></label><label>Data para acertar<input name="due" type="date" required></label><button class="action primary">Confirmar fiado</button><p class="status" id="creditStatus" role="status"></p></form></dialog>
+<dialog id="accountDialog"><div class="modal-heading"><h2>Minha conta fiado</h2><button class="close" type="button" aria-label="Fechar">×</button></div>
+<form id="accountForm"><label>Registro Engemasa<input name="registration" type="text" inputmode="numeric" pattern="[0-9]{1,32}" maxlength="32" autocomplete="off" required></label><button class="action primary">Consultar conta</button></form><div id="accountResult" class="status" role="status"></div></dialog>
+<dialog id="settlementDialog" aria-labelledby="settlementTitle">
+  <div class="modal-heading"><h2 id="settlementTitle">Confirmar acerto</h2><button class="close" type="button" aria-label="Fechar">×</button></div>
+  <p>Ao confirmar, as compras exibidas saem do saldo em aberto. Em seguida, faça o Pix no app do seu banco.</p>
+  <form id="settlementForm"><button class="action primary">Confirmar e pagar</button><p class="status" id="settlementStatus" role="status"></p></form>
+</dialog>
+<script>
+const database = 'https://chadecozinhaesterleonardo-default-rtdb.firebaseio.com';
+const pixKey = '16991019332';
+const menu = [
+  {id:'leite', name:'Doce de Leite', cents:300},
+  {id:'pacoca', name:'Paçoca', cents:300},
+  {id:'trento', name:'Trento', cents:400},
+  {id:'trident', name:'Trident', cents:400},
+  {id:'amendoim', name:'Amendoim', cents:200}
+];
+const $ = id => document.getElementById(id);
+const money = cents => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(cents/100);
+const quantities = Object.fromEntries(menu.map(product => [product.id,0]));
+const cart = () => Object.fromEntries(Object.entries(quantities).filter(([,value]) => value > 0));
+const total = items => menu.reduce((sum, product) => sum + (items[product.id] || 0) * product.cents, 0);
+const today = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
+let pending;
+function render(){
+  const selected = cart();
+  $('items').replaceChildren();
+  menu.forEach(product => {
+    const n = quantities[product.id];
+    const count=$(product.id+'Qty');
+    count.textContent = n;
+    count.closest?.('.product')?.classList.toggle('is-selected',n>0);
+    $(product.id+'Less').disabled = n === 0;
+    $(product.id+'More').disabled = n === 99;
+    if(n) {
+      const li = document.createElement('li');
+      const label = document.createElement('span');
+      const price = document.createElement('span');
+      label.textContent = n+' × '+product.name;
+      price.textContent = money(n*product.cents);
+      li.append(label,price);
+      $('items').append(li);
+    }
+  });
+  if(!total(selected)){
+    const li = document.createElement('li');
+    li.textContent = 'Escolha um doce para começar.';
+    $('items').append(li);
+  }
+  $('total').textContent = money(total(selected));
+  $('pay').disabled = $('credit').disabled = !total(selected);
+}
+menu.forEach(product => {
+  const {id,name,cents} = product;
+  const row = document.createElement('article');
+  row.className='product';
+  row.innerHTML = '<div><h3>'+name+'</h3><div class="price"><strong>'+money(cents)+'</strong><span>por unidade</span></div></div><div class="step"><button id="'+id+'Less" aria-label="Remover uma unidade de '+name+'">−</button><output id="'+id+'Qty" aria-label="Quantidade de '+name+'">0</output><button id="'+id+'More" aria-label="Adicionar uma unidade de '+name+'">+</button></div>';
+  $('products').append(row);
+  $(id+'Less').onclick = () => changeQuantity(-1);
+  $(id+'More').onclick = () => changeQuantity(1);
+  function changeQuantity(delta){
+    quantities[id]+=delta;
+    render();
+    const count=$(id+'Qty');
+    if(count.classList){
+      count.classList.remove('changed');
+      void count.offsetWidth;
+      count.classList.add('changed');
+    }
+  }
+});
+render();
+document.querySelectorAll('.close').forEach(button => button.onclick = () => button.closest('dialog').close());
+$('pixKey').value = pixKey;
+async function copyPix(){
+  try{
+    await navigator.clipboard.writeText(pixKey);
+    $('pixStatus').textContent='Chave Pix copiada.';
+  }catch{
+    $('pixKey').select();
+    $('pixStatus').textContent='Selecione e copie a chave acima.';
+  }
+}
+$('copy').onclick = copyPix;
+function openPix(cents, settlement=false){
+  $('pixStatus').textContent='';
+  $('pixLabel').textContent=settlement?'Saldo a acertar':'Valor a pagar';
+  $('settlementNote').hidden=!settlement;
+  $('pixTotal').textContent=money(cents);
+  $('pix').showModal();
+  void copyPix();
+}
+$('pay').onclick = () => openPix(total(cart()));
+$('credit').onclick = () => {
+  $('creditForm').elements.due.min=today();
+  $('creditTotal').textContent=money(total(cart()));
+  $('creditDialog').showModal();
+};
+$('account').onclick = () => $('accountDialog').showModal();
+async function accountPath(registration){
+  const bytes = new TextEncoder().encode('bugeda-dos-doces:v1:'+registration);
+  const digest = await crypto.subtle.digest('SHA-256',bytes);
+  const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2,'0')).join('');
+  return database+'/bugedaDosDoces/contas/'+hash;
+}
+async function checkAccountPrivacy(){
+  const response=await fetch(database+'/bugedaDosDoces/contas.json?shallow=true',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+  await response.body?.cancel();
+  if(response.ok) throw new Error('open-rules');
+  if(![401,403].includes(response.status)) throw new Error(String(response.status));
+}
+async function request(url,options={}){
+  const response = await fetch(url,{...options,cache:'no-store',signal:AbortSignal.timeout(12000)});
+  if(!response.ok) throw new Error(String(response.status));
+  return response.json();
+}
+function busy(dialog, form, active){
+  form.querySelector('button').disabled=active;
+  dialog.querySelector('.close').disabled=active;
+  form.setAttribute('aria-busy',String(active));
+}
+for (const [dialogId, formId] of [['creditDialog','creditForm'],['accountDialog','accountForm'],['settlementDialog','settlementForm']]){
+  $(dialogId).addEventListener('cancel',event => {
+    if($(formId).getAttribute('aria-busy')==='true') event.preventDefault();
+  });
+}
+$('creditForm').onsubmit = async event => {
+  event.preventDefault();
+  const form=event.currentTarget, status=$('creditStatus'), items=cart();
+  const name=form.elements.name.value.trim().replace(/\s+/g,' ');
+  const registration=form.elements.registration.value;
+  const due=form.elements.due.value;
+  if(!/^\p{L}.*\s+\p{L}/u.test(name)){status.textContent='Informe seu nome e sobrenome.';return;}
+  if(due<today()){status.textContent='Escolha hoje ou uma data futura.';return;}
+  if(!total(items)){status.textContent='Adicione um doce ao pedido.';return;}
+  const signature=JSON.stringify([registration,name,due,items]);
+  if(pending && pending.signature!==signature){
+    status.textContent='Há um envio pendente. Repita o pedido com as mesmas quantidades e dados.';
+    return;
+  }
+  busy($('creditDialog'),form,true);
+  status.textContent='Registrando pedido…';
+  try{
+    await checkAccountPrivacy();
+    pending ??= {signature,id:crypto.randomUUID(),order:{name,due,items:{...quantities},total:total(items),createdAt:Date.now()}};
+    const url=await accountPath(registration)+'/'+pending.id+'.json';
+    try{
+      await request(url,{method:'PUT',headers:{'Content-Type':'application/json','if-match':'null_etag'},body:JSON.stringify(pending.order)});
+    }catch(error){
+      if(!['401','403','412'].includes(error.message)) throw error;
+      const saved=await request(url);
+      if(saved?.createdAt!==pending.order.createdAt || saved?.total!==pending.order.total) throw error;
+    }
+    pending=undefined;
+    Object.keys(quantities).forEach(id => {quantities[id]=0;});
+    render();
+    form.reset();
+    $('creditTotal').textContent=money(0);
+    status.textContent='Pedido registrado. Você pode consultá-lo em Ver conta (Fiado).';
+  }catch(error){
+    if(error.message==='open-rules'){
+      status.textContent='O fiado será liberado após a configuração de privacidade do Firebase.';
+    }else if(['401','403'].includes(error.message)){
+      pending=undefined;
+      status.textContent='O Firebase ainda não autorizou o registro de fiado.';
+    }else{
+      status.textContent='Não foi possível confirmar o envio. Tente novamente com os mesmos dados.';
+    }
+  }finally{busy($('creditDialog'),form,false);}
+};
+$('accountDialog').addEventListener('close',() => {
+  $('accountForm').reset();
+  $('accountResult').replaceChildren();
+});
+$('accountForm').onsubmit = async event => {
+  event.preventDefault();
+  const form=event.currentTarget, result=$('accountResult');
+  busy($('accountDialog'),form,true);
+  result.textContent='Consultando…';
+  try{
+    await checkAccountPrivacy();
+    const url=await accountPath(form.elements.registration.value)+'.json';
+    const data=await request(url);
+    const entries=Object.entries(data??{}).filter(([,order]) => order && !order.paid && !order.customerSettled && Number.isSafeInteger(order.total) && order.total>0 && /^\d{4}-\d{2}-\d{2}$/.test(order.due));
+    const orders=entries.map(([,order]) => order);
+    result.replaceChildren();
+    if(!orders.length){result.textContent='Nenhuma compra em aberto para esse registro.';return;}
+    const balance=document.createElement('p');
+    balance.className='big';
+    const outstanding=orders.reduce((sum,order)=>sum+order.total,0);
+    balance.textContent=money(outstanding);
+    result.append('Total em aberto',balance);
+    orders.sort((a,b)=>a.due.localeCompare(b.due)).forEach(order=>{
+      const row=document.createElement('div'), detail=document.createElement('div');
+      row.className='debt';
+      row.textContent=money(order.total)+' · Acertar em '+order.due.split('-').reverse().join('/');
+      detail.className='muted';
+      detail.textContent=menu.filter(product=>order.items?.[product.id]>0).map(product=>order.items[product.id]+' × '+product.name).join(' · ');
+      row.append(detail);
+      result.append(row);
+    });
+    const settle=document.createElement('button');
+    settle.type='button';
+    settle.className='action primary';
+    settle.textContent='Acertar conta (Pix)';
+    settle.onclick=() => {
+      $('settlementStatus').textContent='';
+      $('settlementForm').onsubmit=event => {
+        event.preventDefault();
+        void settleOrders(url,entries,outstanding);
+      };
+      $('settlementDialog').showModal();
+    };
+    result.append(settle);
+  }catch(error){
+    result.textContent=error.message==='open-rules'?'A consulta será liberada após a configuração de privacidade do Firebase.':['401','403'].includes(error.message)?'O Firebase ainda não autorizou a consulta de fiado.':'Não foi possível consultar. Tente novamente.';
+  }finally{busy($('accountDialog'),form,false);}
+};
+async function settleOrders(url,entries,outstanding){
+  const dialog=$('settlementDialog'), form=$('settlementForm'), status=$('settlementStatus');
+  busy(dialog,form,true);
+  status.textContent='Registrando baixa…';
+  try{
+    await checkAccountPrivacy();
+    const updates=Object.fromEntries(entries.map(([id]) => [id+'/customerSettled',true]));
+    await request(url,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(updates)});
+    dialog.close();
+    $('accountResult').textContent='Pedidos exibidos baixados. Consulte novamente para ver o saldo atualizado.';
+    openPix(outstanding,true);
+  }catch(error){
+    status.textContent=['401','403'].includes(error.message)
+      ?'A baixa ainda precisa ser liberada nas regras do Firebase.'
+      :'Não foi possível confirmar a baixa. Tente novamente.';
+  }finally{busy(dialog,form,false);}
+}
+</script>
+</html>
+
+
