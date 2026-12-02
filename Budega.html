@@ -67,9 +67,6 @@ label{display:grid;gap:5px;margin:12px 0;font-weight:700}
 input{width:100%;min-width:0;border:1px solid #655258;border-radius:8px;padding:10px;color:inherit;background:#121112;min-height:44px}
 .big{font-weight:850;font-size:2rem;color:var(--red);margin:6px 0}
 .status{min-height:1.5em;margin:10px 0 0}
-.order-feedback{position:fixed;z-index:4;top:max(12px,env(safe-area-inset-top));left:50%;width:min(420px,calc(100% - 24px));transform:translateX(-50%);margin:0;pointer-events:none}
-.order-feedback:not(:empty){padding:12px 14px;background:#292021;border:1px solid #bc5964;border-left:4px solid #ff656d;border-radius:10px;color:#fff2ee;font-size:.95rem;box-shadow:0 8px 26px #0009}
-.order-feedback strong{display:block;color:white;font-size:1rem}
 .purchase-day{margin-top:12px}
 .purchase-day h3{margin:0 0 5px;font-size:1rem;color:#ff969c}
 .debt{border-top:1px solid var(--line);padding:10px 0}
@@ -115,13 +112,19 @@ input{width:100%;min-width:0;border:1px solid #655258;border-radius:8px;padding:
 <div class="shop">
 <section class="products" id="products" aria-labelledby="catalogo"></section>
 <section class="checkout" aria-labelledby="pedido"><h2 id="pedido">Seu pedido</h2><ul id="items"></ul><div class="sum"><span>Total</span><strong id="total" aria-live="polite"></strong></div>
-<button class="action primary" id="pay">Pagar agora (Pix)</button><button class="action" id="credit">Marcar (Fiado)</button><button class="action plain" id="account">Ver conta (Fiado)</button><p id="orderFeedback" class="order-feedback" role="status"></p></section>
+<button class="action primary" id="pay">Pagar agora (Pix)</button><button class="action" id="credit">Marcar (Fiado)</button><button class="action plain" id="account">Ver conta (Fiado)</button></section>
 </div>
 <p class="trust"><strong>A caixa funciona na confiança.</strong> Registre todos os doces que pegar e deixe a caixa organizada para o próximo colega.</p>
 </main>
 <dialog id="pix"><div class="modal-heading"><h2>Pagar com Pix</h2><button class="close" type="button" aria-label="Fechar">×</button></div><p><span id="pixLabel">Valor a pagar</span></p><p class="big" id="pixTotal"></p><p class="muted">Cole a chave no app do seu banco, digite o valor e confira o destinatário antes de confirmar.</p><label>Chave Pix<input id="pixKey" readonly></label><button class="action primary" id="copy">Copiar chave Pix</button><p class="muted" id="settlementNote" hidden>Baixa registrada na loja. Use o valor e a chave acima para fazer o Pix no seu banco.</p><p class="status" id="pixStatus" role="status"></p></dialog>
 <dialog id="creditDialog"><div class="modal-heading"><h2>Marcar fiado</h2><button class="close" type="button" aria-label="Fechar">×</button></div><p class="big" id="creditTotal"></p>
 <form id="creditForm"><label>Nome e sobrenome<input name="name" autocomplete="name" required maxlength="100"></label><label>Registro Engemasa<input name="registration" type="text" inputmode="numeric" pattern="[0-9]{1,32}" maxlength="32" autocomplete="off" required></label><label>Data para acertar<input name="due" type="date" required></label><button class="action primary">Confirmar fiado</button><p class="status" id="creditStatus" role="status"></p></form></dialog>
+<dialog id="creditSuccess" aria-labelledby="creditSuccessTitle">
+  <h2 id="creditSuccessTitle">Fiado registrado com sucesso!</h2>
+  <p class="big" id="creditSavedTotal"></p>
+  <p id="creditSavedDue"></p>
+  <form method="dialog"><button class="action primary" autofocus>Entendi</button></form>
+</dialog>
 <dialog id="accountDialog"><div class="modal-heading"><h2>Minha conta fiado</h2><button class="close" type="button" aria-label="Fechar">×</button></div>
 <form id="accountForm"><label>Registro Engemasa<input name="registration" type="text" inputmode="numeric" pattern="[0-9]{1,32}" maxlength="32" autocomplete="off" required></label><button class="action primary">Consultar conta</button></form><div id="accountResult" class="status" role="status"></div></dialog>
 <dialog id="settlementDialog" aria-labelledby="settlementTitle">
@@ -152,7 +155,6 @@ const purchaseDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}
 const purchaseTime=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',timeStyle:'short'});
 const today = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
 let pending;
-let feedbackTimeout;
 function render(){
   const selected = cart();
   $('items').replaceChildren();
@@ -201,6 +203,7 @@ menu.forEach(product => {
   }
 });
 render();
+$('creditSuccess').addEventListener('close',()=> $('account').focus());
 document.querySelectorAll('.close').forEach(button => button.onclick = () => button.closest('dialog').close());
 $('pixKey').value = pixKey;
 async function copyPix(){
@@ -225,7 +228,6 @@ $('pay').onclick = () => openPix(total(cart()));
 $('credit').onclick = () => {
   $('creditForm').elements.due.min=today();
   $('creditTotal').textContent=money(total(cart()));
-  $('orderFeedback').textContent='';
   $('creditStatus').textContent='';
   $('creditDialog').showModal();
 };
@@ -351,14 +353,10 @@ $('creditForm').onsubmit = async event => {
     form.reset();
     $('creditTotal').textContent=money(0);
     status.textContent='';
+    $('creditSavedTotal').textContent=money(total(items));
+    $('creditSavedDue').textContent='Data combinada para acertar: '+due.split('-').reverse().join('/');
     $('creditDialog').close();
-    $('account').focus();
-    const feedback=$('orderFeedback');
-    const message=document.createElement('strong');
-    message.textContent='Fiado registrado com sucesso!';
-    feedback.replaceChildren(message,money(total(items))+' · Acertar em '+due.split('-').reverse().join('/'));
-    clearTimeout(feedbackTimeout);
-    feedbackTimeout=setTimeout(()=>feedback.replaceChildren(),8000);
+    $('creditSuccess').showModal();
   }catch(error){
     if(error.message==='open-rules'){
       status.textContent='O fiado será liberado após a configuração de privacidade do Firebase.';
