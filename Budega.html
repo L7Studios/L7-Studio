@@ -352,20 +352,8 @@ async function settleOrders(url,entries,outstanding){
   status.textContent='Registrando baixa…';
   try{
     await checkAccountPrivacy();
-    const accountId=url.slice((shopPath+'/contas/').length,-'.json'.length);
-    const updates=Object.fromEntries(entries.flatMap(([id,order]) => [
-      ['contas/'+accountId+'/'+id+'/customerSettled',true],
-      ['contasPagas/'+accountId+'/'+id,{
-        name:order.name,items:order.items,total:order.total,createdAt:order.createdAt,
-        due:order.due,settledAt:{'.sv':'timestamp'}
-      }]
-    ]));
-    try{
-      await request(shopPath+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(updates)});
-    }catch(error){
-      const current=await request(url).catch(() => null);
-      if(!entries.every(([id])=>current?.[id]?.customerSettled===true)) throw error;
-    }
+    const updates=Object.fromEntries(entries.map(([id]) => [id+'/customerSettled',true]));
+    await request(url,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(updates)});
     dialog.close();
     $('accountResult').textContent='Pedidos exibidos baixados. Consulte novamente para ver o saldo atualizado.';
     openPix(outstanding,true);
