@@ -67,6 +67,11 @@ label{display:grid;gap:5px;margin:12px 0;font-weight:700}
 input{width:100%;min-width:0;border:1px solid #655258;border-radius:8px;padding:10px;color:inherit;background:#121112;min-height:44px}
 .big{font-weight:850;font-size:2rem;color:var(--red);margin:6px 0}
 .status{min-height:1.5em;margin:10px 0 0}
+.order-feedback{position:fixed;z-index:4;top:max(12px,env(safe-area-inset-top));left:50%;width:min(420px,calc(100% - 24px));transform:translateX(-50%);margin:0;pointer-events:none}
+.order-feedback:not(:empty){padding:12px 14px;background:#292021;border:1px solid #bc5964;border-left:4px solid #ff656d;border-radius:10px;color:#fff2ee;font-size:.95rem;box-shadow:0 8px 26px #0009}
+.order-feedback strong{display:block;color:white;font-size:1rem}
+.purchase-day{margin-top:12px}
+.purchase-day h3{margin:0 0 5px;font-size:1rem;color:#ff969c}
 .debt{border-top:1px solid var(--line);padding:10px 0}
 .debt div{overflow-wrap:anywhere}
 @media(max-width:700px){
@@ -110,7 +115,7 @@ input{width:100%;min-width:0;border:1px solid #655258;border-radius:8px;padding:
 <div class="shop">
 <section class="products" id="products" aria-labelledby="catalogo"></section>
 <section class="checkout" aria-labelledby="pedido"><h2 id="pedido">Seu pedido</h2><ul id="items"></ul><div class="sum"><span>Total</span><strong id="total" aria-live="polite"></strong></div>
-<button class="action primary" id="pay">Pagar agora (Pix)</button><button class="action" id="credit">Marcar (Fiado)</button><button class="action plain" id="account">Ver conta (Fiado)</button></section>
+<button class="action primary" id="pay">Pagar agora (Pix)</button><button class="action" id="credit">Marcar (Fiado)</button><button class="action plain" id="account">Ver conta (Fiado)</button><p id="orderFeedback" class="order-feedback" role="status"></p></section>
 </div>
 <p class="trust"><strong>A caixa funciona na confiança.</strong> Registre todos os doces que pegar e deixe a caixa organizada para o próximo colega.</p>
 </main>
@@ -143,8 +148,11 @@ const shopPath=database+'/bugedaDosDoces';
 const purchaseDate=new Intl.DateTimeFormat('pt-BR',{
   timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'
 });
+const purchaseDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'});
+const purchaseTime=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',timeStyle:'short'});
 const today = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
 let pending;
+let feedbackTimeout;
 function render(){
   const selected = cart();
   $('items').replaceChildren();
@@ -217,6 +225,8 @@ $('pay').onclick = () => openPix(total(cart()));
 $('credit').onclick = () => {
   $('creditForm').elements.due.min=today();
   $('creditTotal').textContent=money(total(cart()));
+  $('orderFeedback').textContent='';
+  $('creditStatus').textContent='';
   $('creditDialog').showModal();
 };
 $('account').onclick = () => $('accountDialog').showModal();
@@ -340,7 +350,15 @@ $('creditForm').onsubmit = async event => {
     render();
     form.reset();
     $('creditTotal').textContent=money(0);
-    status.textContent='Pedido registrado. Você pode consultá-lo em Ver conta (Fiado).';
+    status.textContent='';
+    $('creditDialog').close();
+    $('account').focus();
+    const feedback=$('orderFeedback');
+    const message=document.createElement('strong');
+    message.textContent='Fiado registrado com sucesso!';
+    feedback.replaceChildren(message,money(total(items))+' · Acertar em '+due.split('-').reverse().join('/'));
+    clearTimeout(feedbackTimeout);
+    feedbackTimeout=setTimeout(()=>feedback.replaceChildren(),8000);
   }catch(error){
     if(error.message==='open-rules'){
       status.textContent='O fiado será liberado após a configuração de privacidade do Firebase.';
@@ -375,19 +393,31 @@ $('accountForm').onsubmit = async event => {
     const outstanding=orders.reduce((sum,order)=>sum+order.total,0);
     balance.textContent=money(outstanding);
     result.append('Total em aberto',balance);
-    orders.sort((a,b)=>a.due.localeCompare(b.due)).forEach(order=>{
+    const days=new Map();
+    orders.sort((a,b)=>(b.createdAt??0)-(a.createdAt??0)).forEach(order=>{
+      const date=new Date(order.createdAt);
+      const hasDate=Number.isFinite(date.getTime());
+      const key=hasDate?purchaseDay.format(date):'';
+      if(!days.has(key)){
+        const group=document.createElement('section');
+        const heading=document.createElement('h3');
+        group.className='purchase-day';
+        heading.textContent=key?'Dia '+key.split('-').reverse().join('/'):'Data de compra indisponível';
+        group.append(heading);
+        result.append(group);
+        days.set(key,group);
+      }
       const row=document.createElement('div'), detail=document.createElement('div');
       row.className='debt';
       row.textContent=money(order.total);
       const dates=document.createElement('div');
-      const date=new Date(order.createdAt);
-      const bought=Number.isFinite(date.getTime())?purchaseDate.format(date):'data e hora indisponíveis';
+      const bought=hasDate?purchaseTime.format(date):'';
       dates.className='muted';
-      dates.textContent='Compra em '+bought+' · Pagamento combinado para '+order.due.split('-').reverse().join('/');
+      dates.textContent=(bought?'Às '+bought+' · ':'')+'Pagamento combinado para '+order.due.split('-').reverse().join('/');
       detail.className='muted';
       detail.textContent=menu.filter(product=>order.items?.[product.id]>0).map(product=>order.items[product.id]+' × '+product.name).join(' · ');
       row.append(detail,dates);
-      result.append(row);
+      days.get(key).append(row);
     });
     const settle=document.createElement('button');
     settle.type='button';
