@@ -265,14 +265,39 @@ $('creditForm').onsubmit = async event => {
   status.textContent='Registrando pedido…';
   try{
     await checkAccountPrivacy();
-    pending ??= {signature,id:crypto.randomUUID(),order:{name,due,items:{...quantities},total:total(items),createdAt:Date.now()}};
+    if(!pending){
+      const createdAt=Date.now();
+      const compraEm=purchaseDate.format(createdAt);
+      const picked=menu.filter(product=>items[product.id]).map(product=>items[product.id]+' × '+product.name).join(', ');
+      const resumo=[name,'Registro '+registration,compraEm,picked,money(total(items)),
+        'Acertar em '+due.split('-').reverse().join('/')].join(' · ');
+      pending={
+        signature,id:crypto.randomUUID(),
+        order:{
+          name,due,items:{...quantities},total:total(items),createdAt,
+          registroEngemasa:registration,compraEm,resumo
+        }
+      };
+    }
     const url=await accountPath(registration)+'/'+pending.id+'.json';
+    const saveOrder=order=>request(url,{method:'PUT',headers:{'Content-Type':'application/json','if-match':'null_etag'},body:JSON.stringify(order)});
     try{
-      await request(url,{method:'PUT',headers:{'Content-Type':'application/json','if-match':'null_etag'},body:JSON.stringify(pending.order)});
+      await saveOrder(pending.order);
     }catch(error){
       if(!['401','403','412'].includes(error.message)) throw error;
       const saved=await request(url);
-      if(saved?.createdAt!==pending.order.createdAt || saved?.total!==pending.order.total) throw error;
+      if(!saved && ['401','403'].includes(error.message)){
+        const {resumo,...previousOrder}=pending.order;
+        try{
+          await saveOrder(previousOrder);
+        }catch(previousError){
+          if(!['401','403'].includes(previousError.message)) throw previousError;
+          const {registroEngemasa,compraEm,...legacyOrder}=previousOrder;
+          await saveOrder(legacyOrder);
+        }
+      }else if(saved?.createdAt!==pending.order.createdAt || saved?.total!==pending.order.total){
+        throw error;
+      }
     }
     pending=undefined;
     Object.keys(quantities).forEach(id => {quantities[id]=0;});
@@ -352,7 +377,13 @@ async function settleOrders(url,entries,outstanding){
   status.textContent='Registrando baixa…';
   try{
     await checkAccountPrivacy();
-    const updates=Object.fromEntries(entries.map(([id]) => [id+'/customerSettled',true]));
+    const updates={};
+    for(const [id,order] of entries){
+      updates[id+'/customerSettled']=true;
+      if(typeof order.resumo==='string'){
+        updates[id+'/resumo']=order.resumo+' · Acerto informado';
+      }
+    }
     await request(url,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(updates)});
     dialog.close();
     $('accountResult').textContent='Pedidos exibidos baixados. Consulte novamente para ver o saldo atualizado.';
