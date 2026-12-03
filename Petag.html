@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identificação do pet</title>
+<style>
+  :root { color-scheme: light; font: 100%/1.55 system-ui, sans-serif; color: #173832; background: #ecf5f1; }
+  body { margin: 0; padding: clamp(1rem, 6vw, 4rem) 1rem; }
+  main { max-width: 29rem; margin: auto; padding: clamp(1.25rem, 6vw, 2.25rem); border: 1px solid #cadfd6; border-radius: 1.5rem; background: white; }
+  .label, dt { font-weight: 650; color: #42655c; }
+  h1 { margin: .15rem 0 .5rem; font-size: clamp(2rem, 9vw, 3rem); line-height: 1.1; }
+  dl { margin: 1.5rem 0; }
+  dt { border-top: 1px solid #deebe5; padding-top: .75rem; }
+  dd { margin: 0 0 .75rem; }
+  .contact[hidden] { display: none; }
+  .contact { display: block; padding: .8rem 1rem; border-radius: .75rem; background: #135c49; color: white; text-align: center; font-weight: 700; }
+  .contact + .contact { margin-top: .5rem; }
+  a:focus-visible { outline: 3px solid #126eae; outline-offset: 4px; }
+  ul { padding-left: 1.25rem; }
+  [hidden] { display: none !important; }
+  label { display: grid; gap: .25rem; margin-block: .75rem; }
+  input, select, button { font: inherit; padding: .55rem .75rem; border: 1px solid #42655c; border-radius: .55rem; }
+  button { background: #ecf5f1; color: #173832; cursor: pointer; }
+  .painel-cabecalho { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+  .painel-cabecalho h2 { margin-block: .75rem; }
+  #adicionar { font-size: .875rem; padding: .35rem .65rem; background: transparent; }
+  article { padding-block: .75rem; border-top: 1px solid #cadfd6; }
+  article button { margin: .35rem .35rem 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="label">Identificação do pet</div>
+  <h1 id="nome">Perfil do pet</h1>
+  <p id="mensagem" role="status">Carregando…</p>
+  <section id="perfil" aria-label="Dados do pet" hidden>
+    <dl>
+      <dt>Espécie</dt><dd id="especie"></dd>
+      <dt>Raça</dt><dd id="raca"></dd>
+      <dt>Cor</dt><dd id="cor"></dd>
+      <dt>Informações para quem encontrou</dt><dd id="observacao"></dd>
+      <dt>Nome do tutor</dt><dd id="tutor"></dd>
+      <dt>Endereço do tutor</dt><dd id="endereco"></dd>
+      <dt>Celular</dt><dd id="numeroCelular"></dd>
+    </dl>
+    <a class="contact" id="mapa" target="_blank" rel="noopener noreferrer" hidden>Abrir no Google Maps</a>
+    <a class="contact" id="whatsapp" hidden>Falar com o tutor no WhatsApp</a>
+  </section>
+  <form id="login" hidden>
+    <label>Senha <input name="senha" type="password" autocomplete="current-password" required></label>
+    <button>Entrar</button>
+  </form>
+  <button id="sair" type="button" hidden>Sair</button>
+  <section id="painel" hidden>
+
+    <div class="painel-cabecalho">
+      <h2>Pets cadastrados</h2>
+      <button id="adicionar" type="button" aria-controls="editor" aria-expanded="false">Adicionar pet</button>
+    </div>
+    <div id="lista"></div>
+    <section id="editor" aria-labelledby="formTitulo" hidden>
+    <h2 id="formTitulo">Adicionar pet</h2>
+    <form id="cadastro">
+      <label>Nome do pet <input name="nome" required maxlength="100"></label>
+      <label>Espécie <input name="especie" maxlength="100"></label>
+      <label>Raça <input name="raca" maxlength="100"></label>
+      <label>Cor <input name="cor" maxlength="100"></label>
+      <label>Emoji do animal
+        <select name="emoji">
+          <option value="">Sem emoji</option>
+        <optgroup label="Mamíferos">
+          <option value="🐶">🐶 Cachorro</option>
+          <option value="🐕">🐕 Cão</option>
+          <option value="🦮">🦮 Cão-guia</option>
+          <option value="🐕‍🦺">🐕‍🦺 Cão de serviço</option>
+          <option value="🐩">🐩 Poodle</option>
+          <option value="🐱">🐱 Gato</option>
+          <option value="🐈">🐈 Gato de corpo inteiro</option>
+          <option value="🐈‍⬛">🐈‍⬛ Gato preto</option>
+          <option value="🐰">🐰 Coelho</option>
+          <option value="🐇">🐇 Coelho de corpo inteiro</option>
+          <option value="🐹">🐹 Hamster</option>
+          <option value="🐭">🐭 Camundongo</option>
+          <option value="🐁">🐁 Rato branco</option>
+          <option value="🐀">🐀 Rato</option>
+          <option value="🐿️">🐿️ Esquilo</option>
+          <option value="🦫">🦫 Castor</option>
+          <option value="🦔">🦔 Ouriço</option>
+          <option value="🦇">🦇 Morcego</option>
+          <option value="🐵">🐵 Macaco</option>
+          <option value="🐒">🐒 Macaco de corpo inteiro</option>
+          <option value="🦍">🦍 Gorila</option>
+          <option value="🦧">🦧 Orangotango</option>
+          <option value="🐺">🐺 Lobo</option>
+          <option value="🦊">🦊 Raposa</option>
+          <option value="🦝">🦝 Guaxinim</option>
+          <option value="🦁">🦁 Leão</option>
+          <option value="🐯">🐯 Tigre</option>
+          <option value="🐅">🐅 Tigre de corpo inteiro</option>
+          <option value="🐆">🐆 Leopardo</option>
+          <option value="🐴">🐴 Cavalo</option>
+          <option value="🐎">🐎 Cavalo de corpo inteiro</option>
+          <option value="🫏">🫏 Burro</option>
+          <option value="🦄">🦄 Unicórnio</option>
+          <option value="🦓">🦓 Zebra</option>
+          <option value="🫎">🫎 Alce</option>
+          <option value="🦌">🦌 Cervo</option>
+          <option value="🦬">🦬 Bisão</option>
+          <option value="🐮">🐮 Vaca</option>
+          <option value="🐄">🐄 Vaca de corpo inteiro</option>
+          <option value="🐂">🐂 Boi</option>
+          <option value="🐃">🐃 Búfalo</option>
+          <option value="🐷">🐷 Porco</option>
+          <option value="🐖">🐖 Porco de corpo inteiro</option>
+          <option value="🐗">🐗 Javali</option>
+          <option value="🐽">🐽 Focinho de porco</option>
+          <option value="🐏">🐏 Carneiro</option>
+          <option value="🐑">🐑 Ovelha</option>
+          <option value="🐐">🐐 Cabra</option>
+          <option value="🐪">🐪 Dromedário</option>
+          <option value="🐫">🐫 Camelo</option>
+          <option value="🦙">🦙 Lhama</option>
+          <option value="🦒">🦒 Girafa</option>
+          <option value="🐘">🐘 Elefante</option>
+          <option value="🦣">🦣 Mamute</option>
+          <option value="🦏">🦏 Rinoceronte</option>
+          <option value="🦛">🦛 Hipopótamo</option>
+          <option value="🐻">🐻 Urso</option>
+          <option value="🐻‍❄️">🐻‍❄️ Urso-polar</option>
+          <option value="🐨">🐨 Coala</option>
+          <option value="🐼">🐼 Panda</option>
+          <option value="🦥">🦥 Preguiça</option>
+          <option value="🦦">🦦 Lontra</option>
+          <option value="🦨">🦨 Gambá</option>
+          <option value="🦘">🦘 Canguru</option>
+          <option value="🦡">🦡 Texugo</option>
+          <option value="🐾">🐾 Patas</option>
+        </optgroup>
+        <optgroup label="Aves">
+          <option value="🐔">🐔 Galinha</option>
+          <option value="🐓">🐓 Galo</option>
+          <option value="🐣">🐣 Pintinho nascendo</option>
+          <option value="🐤">🐤 Pintinho</option>
+          <option value="🐥">🐥 Pintinho de frente</option>
+          <option value="🐦">🐦 Pássaro</option>
+          <option value="🐧">🐧 Pinguim</option>
+          <option value="🕊️">🕊️ Pomba</option>
+          <option value="🦅">🦅 Águia</option>
+          <option value="🦆">🦆 Pato</option>
+          <option value="🦢">🦢 Cisne</option>
+          <option value="🦉">🦉 Coruja</option>
+          <option value="🦤">🦤 Dodô</option>
+          <option value="🪶">🪶 Pena</option>
+          <option value="🦩">🦩 Flamingo</option>
+          <option value="🦚">🦚 Pavão</option>
+          <option value="🦜">🦜 Papagaio</option>
+          <option value="🦃">🦃 Peru</option>
+          <option value="🐦‍⬛">🐦‍⬛ Pássaro preto</option>
+          <option value="🪿">🪿 Ganso</option>
+          <option value="🐦‍🔥">🐦‍🔥 Fênix</option>
+        </optgroup>
+        <optgroup label="Répteis e anfíbios">
+          <option value="🐸">🐸 Sapo</option>
+          <option value="🐊">🐊 Crocodilo</option>
+          <option value="🐢">🐢 Tartaruga</option>
+          <option value="🦎">🦎 Lagarto</option>
+          <option value="🐍">🐍 Cobra</option>
+          <option value="🐲">🐲 Cabeça de dragão</option>
+          <option value="🐉">🐉 Dragão</option>
+          <option value="🦕">🦕 Saurópode</option>
+          <option value="🦖">🦖 Tiranossauro</option>
+        </optgroup>
+        <optgroup label="Animais aquáticos">
+          <option value="🐳">🐳 Baleia</option>
+          <option value="🐋">🐋 Baleia de corpo inteiro</option>
+          <option value="🐬">🐬 Golfinho</option>
+          <option value="🦭">🦭 Foca</option>
+          <option value="🐟">🐟 Peixe</option>
+          <option value="🐠">🐠 Peixe tropical</option>
+          <option value="🐡">🐡 Baiacu</option>
+          <option value="🦈">🦈 Tubarão</option>
+          <option value="🐙">🐙 Polvo</option>
+          <option value="🐚">🐚 Concha</option>
+          <option value="🪸">🪸 Coral</option>
+          <option value="🪼">🪼 Água-viva</option>
+          <option value="🦀">🦀 Caranguejo</option>
+          <option value="🦞">🦞 Lagosta</option>
+          <option value="🦐">🦐 Camarão</option>
+          <option value="🦑">🦑 Lula</option>
+          <option value="🦪">🦪 Ostra</option>
+          <option value="🫍">🫍 Orca</option>
+        </optgroup>
+        <optgroup label="Insetos e outros invertebrados">
+          <option value="🐌">🐌 Caracol</option>
+          <option value="🦋">🦋 Borboleta</option>
+          <option value="🐛">🐛 Lagarta</option>
+          <option value="🐜">🐜 Formiga</option>
+          <option value="🐝">🐝 Abelha</option>
+          <option value="🪲">🪲 Besouro</option>
+          <option value="🐞">🐞 Joaninha</option>
+          <option value="🦗">🦗 Grilo</option>
+          <option value="🪳">🪳 Barata</option>
+          <option value="🕷️">🕷️ Aranha</option>
+          <option value="🕸️">🕸️ Teia de aranha</option>
+          <option value="🦂">🦂 Escorpião</option>
+          <option value="🦟">🦟 Mosquito</option>
+          <option value="🪰">🪰 Mosca</option>
+          <option value="🪱">🪱 Minhoca</option>
+        </optgroup>
+        </select>
+      </label>
+      <label>Observações <input name="observacao" maxlength="500"></label>
+      <label>Nome do tutor <input name="tutor" maxlength="100"></label>
+      <label>Endereço público <input name="endereco" maxlength="250"></label>
+      <label>Celular para exibir na ficha <input name="telefone" type="tel" maxlength="30"></label>
+      <label>WhatsApp com país e DDD <input name="whatsapp" type="tel" maxlength="30"></label>
+      <button>Salvar</button>
+      <button id="cancelar" type="button">Cancelar</button>
+    </form>
+    </section>
+  </section>
+
+</main>
+
+<script type="module">
+  const config = {
+    projectId: "chadecozinhaesterleonardo",
+    databaseURL: "https://chadecozinhaesterleonardo-default-rtdb.firebaseio.com"
+  };
+  const get = (id) => document.getElementById(id);
+  const status = (text) => { get("mensagem").textContent = text; };
+  const id = new URLSearchParams(location.search).get("pet");
+  const digits = (value) => String(value || "").replace(/\D/g, "");
+  const validPhone = (value) => /^[1-9]\d{6,14}$/.test(value);
+  const showProfile = (pet) => {
+    document.title = pet.nome + " | Identificação do pet";
+    for (const campo of ["nome", "especie", "raca", "cor", "observacao", "tutor", "endereco"]) {
+      get(campo).textContent = pet[campo] || "Não informado";
+    }
+    if (pet.emoji) get("nome").textContent = pet.emoji + " " + pet.nome;
+    const endereco = String(pet.endereco || "").trim();
+    if (endereco) {
+      get("mapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(endereco);
+      get("mapa").hidden = false;
+    }
+    get("numeroCelular").textContent = pet.telefone || "Não informado";
+    const whatsapp = digits(pet.whatsapp ?? pet.telefone);
+    if (validPhone(whatsapp)) {
+      get("whatsapp").href = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent("Olá! Encontrei seu pet, " + pet.nome + ".");
+      get("whatsapp").hidden = false;
+    }
+    status("");
+    get("perfil").hidden = false;
+  };
+
+  async function start() {
+    const sdk = "https://www.gstatic.com/firebasejs/11.10.0/";
+    const [{ initializeApp }, { getDatabase, ref, get: read, push, set, remove, onValue }] =
+      await Promise.all([import(sdk + "firebase-app.js"), import(sdk + "firebase-database.js")]);
+    const app = initializeApp(config);
+    const db = getDatabase(app);
+    const pets = ref(db, "petsNfc");
+    const petRef = (key) => ref(db, "petsNfc/" + key);
+    if (id !== null) {
+      const snapshot = /^[-_a-zA-Z0-9]{1,100}$/.test(id) ? await read(petRef(id)) : null;
+      if (snapshot?.exists()) showProfile(snapshot.val());
+      else {
+        get("nome").textContent = "Pet não encontrado";
+        status("Confira o endereço da coleira.");
+      }
+      return;
+    }
+
+    const login = get("login");
+    const form = get("cadastro");
+    let editing = null;
+    let unsubscribe = null;
+    let pending = false;
+
+    function resetForm() {
+      editing = null;
+      form.reset();
+      get("formTitulo").textContent = "Adicionar pet";
+      get("editor").hidden = true;
+      get("adicionar").setAttribute("aria-expanded", "false");
+    }
+
+    function action(text, handler) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = text;
+      button.addEventListener("click", handler);
+      return button;
+    }
+
+    function renderList(snapshot) {
+      const list = get("lista");
+      list.replaceChildren();
+      if (!snapshot.exists()) list.textContent = "Nenhum pet cadastrado.";
+      snapshot.forEach((child) => {
+        const pet = child.val();
+        const row = document.createElement("article");
+        const name = document.createElement("div");
+        name.textContent = pet.nome;
+        row.append(name,
+          action("Copiar link", async () => {
+            const link = new URL(location.href);
+            link.search = "";
+            link.hash = "";
+            link.searchParams.set("pet", child.key);
+            try {
+              await navigator.clipboard.writeText(link.href);
+              status("Link copiado.");
+            } catch {
+              window.prompt("Copie o link do pet", link.href);
+            }
+          }),
+          action("Editar", () => {
+            if (pending) return;
+            editing = child.key;
+            for (const field of form.querySelectorAll("[name]")) field.value = (field.name === "whatsapp" ? pet.whatsapp ?? pet.telefone : pet[field.name]) || "";
+            get("formTitulo").textContent = "Editar pet";
+            showEditor();
+          }),
+          action("Remover", async () => {
+            if (pending || !confirm("Remover o perfil de " + pet.nome + "?")) return;
+            pending = true;
+            try {
+              await remove(petRef(child.key));
+              if (editing === child.key) resetForm();
+              status("Pet removido.");
+            } catch {
+              status("Não foi possível remover o pet.");
+            } finally {
+              pending = false;
+            }
+          }));
+        list.append(row);
+      });
+    }
+
+    function showEditor() {
+      get("editor").hidden = false;
+      get("adicionar").setAttribute("aria-expanded", "true");
+      form.elements.nome.focus();
+    }
+
+    get("adicionar").addEventListener("click", () => {
+      if (pending) return;
+      resetForm();
+      showEditor();
+    });
+    get("cancelar").addEventListener("click", () => {
+      if (pending) return;
+      resetForm();
+      get("adicionar").focus();
+    });
+    get("sair").addEventListener("click", () => {
+      if (!pending) setPanel(false);
+    });
+    login.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (login.elements.senha.value !== "050118") {
+        login.reset();
+        status("Senha incorreta.");
+        return;
+      }
+      login.reset();
+      setPanel(true);
+    });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (pending) return;
+      const pet = Object.fromEntries(Array.from(new FormData(form), ([key, value]) => [key, value.trim()]));
+      if (!pet.nome) { status("Informe o nome do pet."); return; }
+      pending = true;
+      const button = form.querySelector("button");
+      button.disabled = true;
+      try {
+        await set(editing ? petRef(editing) : push(pets), pet);
+        resetForm();
+        status("Pet salvo.");
+      } catch {
+        status("Não foi possível salvar o pet.");
+      } finally {
+        pending = false;
+        button.disabled = false;
+      }
+    });
+
+    get("nome").textContent = "Painel de pets";
+    function setPanel(unlocked) {
+      unsubscribe?.();
+      unsubscribe = null;
+      resetForm();
+      get("lista").replaceChildren();
+      login.hidden = unlocked;
+      get("sair").hidden = !unlocked;
+      get("painel").hidden = true;
+      status(unlocked ? "Carregando os cadastros…" : "Digite a senha para gerenciar os perfis das coleiras.");
+      if (unlocked) {
+        unsubscribe = onValue(pets, (snapshot) => {
+          if (get("painel").hidden) status("");
+          get("painel").hidden = false;
+          renderList(snapshot);
+        }, () => status("O Firebase recusou o acesso. Confira se as regras integradas foram publicadas."));
+        get("lista").textContent = "Carregando…";
+      }
+    }
+    setPanel(false);
+  }
+
+  start().catch(() => status("Não foi possível conectar ao Firebase. Confira a internet e a configuração."));
+</script>
+</body>
+</html>
+
