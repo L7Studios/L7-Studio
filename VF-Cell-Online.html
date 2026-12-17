@@ -1,0 +1,234 @@
+<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>VF Cell | Assistência técnica em São Carlos</title>
+<style>dialog{border:none;border-radius:26px;width:min(460px,96%);max-height:90dvh;color:inherit;padding:24px}dialog::backdrop{background:#05093099;backdrop-filter:blur(6px)}dialog h2{font-size:26px;margin:7px 45px 20px 0}dialog h3{font-size:24px;margin:16px 0 8px}dialog b{display:block;font-size:27px;margin:14px 0}dialog p{white-space:pre-line;overflow-wrap:anywhere;margin:10px 0}dialog button,dialog input,textarea{width:100%;margin:6px 0}dialog label{display:block;font-size:14px;margin-top:8px}dialog input,textarea{font-size:16px;background:#f6f8fc}#close{position:absolute;right:14px;top:10px;z-index:2}.blue,.wa{background:#2544ed;color:white;border:0}.wa{background:#097a47}.danger,#bad{color:#bc2140}.stock{border-top:1px solid #dae0ea;margin-top:16px;padding-top:14px}.stock>div{display:flex;align-items:center;gap:10px}.stock img{width:66px;height:75px;object-fit:contain}.stock h3{margin:4px 0;font-size:18px}#preview{width:100%;height:180px;object-fit:contain}#pin{text-align:center;letter-spacing:8px}
+.whatsapp{position:fixed;z-index:5;bottom:calc(18px + env(safe-area-inset-bottom));right:16px;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#08b95b;border:2px solid white;padding:0;box-shadow:0 5px 18px #06251b37}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#101a32;font:16px "Segoe UI",Arial,sans-serif}button,a,input,select,textarea{font:inherit;color:inherit;text-decoration:none;min-height:46px;border-radius:12px;border:1px solid #ced7e6;background:white;padding:11px 16px;max-width:100%}a,button{cursor:pointer;font-weight:650;font-size:15px}button:hover,a:hover{filter:brightness(.91)}h1,h2,h3,p{margin:0}h1,h2,h3,b{letter-spacing:-.05em;line-height:1.06;overflow-wrap:anywhere}h2{font-size:clamp(30px,3vw,43px)}p{line-height:1.5;color:#505d75}nav,main,.hero{width:min(1170px,91%);margin:auto}
+header{color:white;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 47% 90% at 76% 56%,#144bcc,#0a235f 51%,transparent 95%),#060f25}
+header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#8ccaff1f 1px,transparent 1px),linear-gradient(90deg,#8ccaff1f 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(90deg,transparent 28%,black)}
+nav,.links,.ig,.city,.actions,.row,#favFilter,#contato,footer{display:flex;align-items:center;gap:12px}nav{height:84px;border-bottom:1px solid #ffffff25}nav img{width:57px;border-radius:50%}nav strong{font-size:28px;letter-spacing:-1.6px}nav strong span,h1 span{color:#6adeff}.links{margin:auto}.links a,nav a,.actions a{background:transparent;border-color:transparent}.links a:hover{color:#80edff}.ig,.actions a{border-color:#ffffff5c}.ig{gap:8px}
+.hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:28px 0 42px}.city{font-weight:600;color:#a9eaff;gap:7px;font-size:15px}.city svg{width:18px}
+h1{font:800 clamp(54px,6.3vw,84px)/.98 Arial;letter-spacing:-.065em;margin:19px 0 22px}.hero p{color:#cad8f4;max-width:402px;font-size:18px}.actions{margin-top:28px}.actions>*{padding:15px 21px}.actions button,#contato button{background:#6ae4ff;color:#041733;border:none}.art{width:100%;filter:drop-shadow(0 15px 14px #00174470)}
+main>section{padding:52px 0;scroll-margin-top:6px}.repairs,#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}.repairs button,article{background:white;border:1px solid #dfe6f1;box-shadow:0 8px 26px #122e5607;border-radius:20px;display:flex;flex-direction:column;text-align:left;padding:24px;transition:transform .2s}.repairs button:hover,article:hover{transform:translateY(-4px);filter:none;border-color:#618cff}.repairs svg{width:46px;height:46px;color:#1853f8;background:#ebf2ff;padding:9px;border-radius:14px}.repairs strong{margin:18px 0 8px;font-size:22px;letter-spacing:-.045em}.repairs span{font-weight:400;line-height:1.45;color:#53617a;margin-bottom:21px}.repairs em{font-style:normal;color:#124bea;margin-top:auto}
+#catalogo{border-top:1px solid #d7dfed}.row{flex-wrap:wrap}.row h2{margin-right:auto}#q{width:200px}#favFilter{gap:6px}[aria-pressed=true] svg{fill:#ec397a;stroke:#ec397a}#demo{display:block;margin-top:12px;color:#55617a}#demo:empty{display:none}article{position:relative;cursor:pointer;padding:10px 10px 15px}.shot{background:#edf2fc;padding:40px 8px 16px;border-radius:13px}.shot img{display:block;width:100%;height:175px;object-fit:contain}article small{position:absolute;top:23px;left:20px;font-weight:600;color:#435472}article h3{font-size:22px;margin:16px 5px 5px}article p{font-size:14px;margin:0 5px 16px}article b{margin:auto 5px 14px;font-size:24px}article button:last-child{background:#112550;color:white;border:none}.heart,#entry,#close{background:transparent;border:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0}.heart{position:absolute;right:9px;top:9px}#grid>p{grid-column:1/-1}
+#contato{background:#091b43;border-radius:24px;padding:32px;color:white;flex-wrap:wrap}#contato div{margin-right:auto}#contato p{color:#b7d4ff;margin-top:10px}#contato a{background:none;border-color:#ffffff55}footer{justify-content:space-between;color:#65718a;padding:26px 0 90px}#entry{opacity:.65}
+dialog h2{font-size:25px;margin:7px 36px 18px 0}dialog p{margin:10px 0}dialog h3{font-size:23px;margin-top:14px}dialog select{display:block;width:100%;margin:6px 0}#close{background:white;border-radius:50%}dialog .blue,dialog .wa{border:none;color:white;background:#184ce6}.whatsapp{background:#08b95b;border-radius:50%;padding:0;border:2px solid white}
+@media(max-width:980px){.repairs,#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.actions>*{padding:13px}.links{gap:0}.row h2{width:100%}}
+@media(max-width:760px){
+nav{height:69px;gap:8px}nav img{width:44px}nav strong{font-size:23px}.links a:not([href="#catalogo"]){display:none}.links{margin:0 0 0 auto}.links a{padding:11px 10px}.ig{padding:10px;font-size:0;gap:0}.hero{display:flex;flex-direction:column;padding:26px 0 5px;text-align:center}.city,.actions{justify-content:center}.city{font-size:14px}h1{font-size:clamp(38px,9.7vw,60px);margin:14px 0 12px;text-wrap:balance}h1 br:first-child{display:none}h1 br:nth-child(2){display:none}.hero p{font-size:16px;margin:auto}.actions{margin:20px auto 0;gap:9px}.actions>*{font-size:14px;padding:13px 12px}.art{width:min(90%,375px);margin-top:8px}header{background:radial-gradient(ellipse 80% 45% at 50% 83%,#174cd4,transparent 95%),#060f25}header:before{mask-image:linear-gradient(transparent 34%,black)}main>section{padding:32px 0}h2{font-size:28px}.repairs,#grid{gap:10px;margin-top:18px}.repairs button{padding:14px 11px;border-radius:15px}.repairs strong{font-size:clamp(15px,4.3vw,20px);margin:12px 0 7px}.repairs span{font-size:14px;margin-bottom:14px}.repairs em{font-size:13px}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.row h2{grid-area:1/1/2/3;font-size:clamp(22px,6vw,29px);max-width:calc(100% - 65px)}#favFilter{grid-area:1/2;justify-self:end;padding:10px}#q{grid-column:1/-1;width:100%}.row select{min-width:0;width:100%;padding:9px;font-size:14px}article{padding:6px 6px 10px;border-radius:16px}article .shot{padding:38px 5px 10px}article .shot img{height:30vw}article small{left:13px;top:17px;font-size:12px}.heart{top:4px;right:4px}article h3{font-size:18px;margin:12px 3px 5px}article p{font-size:12px;margin:0 3px 11px}article b{font-size:clamp(16px,4.5vw,22px);margin: auto 3px 12px}article button:last-child{font-size:14px;padding:7px}#contato{padding:22px;gap:9px}#contato a,#contato button{font-size:14px;padding:10px}dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:24px 24px 0 0;padding:22px}}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+
+
+footer#contato{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:0;background:#060f25;border-radius:0;color:#d4dceb;padding:12px max(84px,calc((100% - 1170px)/2)) calc(12px + env(safe-area-inset-bottom)) max(4.5%,calc((100% - 1170px)/2))}
+footer#contato small{margin-right:auto;white-space:nowrap;font-size:14px}
+footer#contato button,footer#contato a{display:grid;place-items:center;width:44px;min-height:44px;flex:none;padding:0;border:0;background:none;color:inherit}
+footer#contato #entry{opacity:.45}
+footer#contato :is(a,button):hover{opacity:1;color:white}
+.whatsapp{bottom:calc(10px + env(safe-area-inset-bottom))}
+@media(max-width:360px){footer#contato{padding-right:76px;padding-left:8px}footer#contato small{font-size:13px}}
+footer#contato small{white-space:normal;line-height:1.35;text-wrap:balance} @media(max-width:520px){footer#contato small span{display:block}}
+nav .ig{margin-left:auto}
+
+.assembly{display:block;width:100%;background:none;padding:0;border:none;line-height:0;touch-action:manipulation}
+.assembly:hover{filter:none}
+.assembly:focus-visible{outline:2px solid #6adeff;outline-offset:3px}
+.assembly .art{display:block;margin-inline:auto;overflow:visible}
+.assembly[aria-pressed=true] svg{fill:initial;stroke:none}
+.assembly .base{--dy:-68px}
+.assembly .board{--dy:-12px}
+.assembly .display{--dy:76px}
+.assembly[aria-pressed=true] .part{transform:translateY(var(--dy))}
+.assembly[aria-pressed=true] .guides{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+@keyframes unfold{0%,14%{transform:translateY(var(--dy))}78%{transform:translateY(calc(var(--dy) * -0.06))}100%{transform:translateY(0)}}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes trace{from{opacity:0;stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes levitate{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes shine{from{transform:translateX(-170%) skew(-22deg)}to{transform:translateX(490%) skew(-22deg)}}
+@keyframes pop{0%{transform:scale(.8)}55%{transform:scale(1.3)}100%{transform:scale(1)}}
+.assembly .part{transition:transform .68s cubic-bezier(.2,.74,.18,1)}
+.assembly.intro .part{animation:unfold 1.55s cubic-bezier(.25,.65,.35,1) both}
+.assembly.intro .guides{animation:trace .8s 1s backwards}
+.assembly .guides{transition:opacity .3s}
+.assembly .art{animation:levitate 5s 1.55s ease-in-out infinite}
+.hero>div>*{animation:appear .63s cubic-bezier(.2,.7,.2,1) backwards}
+.hero h1{animation-delay:.09s}.hero p{animation-delay:.18s}.hero .actions{animation-delay:.27s}
+.actions button{position:relative;overflow:hidden;isolation:isolate}
+.actions button:after{content:"";position:absolute;inset:0 auto 0 0;width:30%;background:linear-gradient(90deg,transparent,#fff9,transparent);pointer-events:none;animation:shine .95s 1.15s both}
+button:not(.assembly),a,.shot img{transition:transform .22s,background-color .22s,box-shadow .22s}
+button:not(.assembly):active,a:active{transform:scale(.96)}
+.heart[aria-pressed=true] svg{animation:pop .32s}
+dialog[open]{animation:appear .24s ease-out}
+#grid article.reveal{animation:appear .48s var(--delay,0ms) backwards}
+@media(hover:hover) and (pointer:fine){
+.actions button:hover,.whatsapp:hover{transform:translateY(-3px);box-shadow:0 8px 25px #27abff42}
+article:hover .shot img{transform:scale(1.055)}
+.assembly:hover .art{animation-play-state:paused}
+}}
+@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
+</style>
+<header><nav><img src="data:image/jpeg;base64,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" alt="VF Cell"><strong>VF <span>Cell</span></strong><a class="ig" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/vf_cell_016/" aria-label="Instagram da VF Cell, @vf_cell_016"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r=".6"/></svg>Instagram</a></nav>
+<section class="hero"><div><div class="city"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>São Carlos, SP</div><h1>Assistência <br>técnica de <br><span>celulares.</span></h1><p>Conte o que aconteceu com o seu aparelho e peça um orçamento à equipe da VF Cell.</p><div class="actions"><button onclick="quote(0)">Pedir orçamento</button><a href="#catalogo">Ver celulares</a></div></div><button type="button" class="assembly" aria-label="Montar ou desmontar o celular" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')"><svg class="art" viewBox="0 0 620 495" role="img" aria-label="Ilustração de um smartphone com a tela, bateria e placa separadas">
+<defs>
+<linearGradient id="steel"><stop stop-color="#384863"/><stop offset=".14" stop-color="#f5fdff"/><stop offset=".3" stop-color="#617894"/><stop offset=".7" stop-color="#ccd8f1"/><stop offset=".9" stop-color="#566986"/><stop offset="1" stop-color="#d7eaff"/></linearGradient>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#6edbff"/><stop offset=".28" stop-color="#187aff"/><stop offset=".62" stop-color="#182ea9"/><stop offset="1" stop-color="#090c31"/></linearGradient>
+<radialGradient id="lens"><stop stop-color="#07091d"/><stop offset=".4" stop-color="#141737"/><stop offset=".55" stop-color="#3899ca"/><stop offset=".68" stop-color="#080c16"/><stop offset="1" stop-color="#253653"/></radialGradient>
+<pattern id="chip" width="17" height="18" patternUnits="userSpaceOnUse"><rect width="17" height="18" fill="#172538"/><rect width="10" height="12" x="2" y="2" fill="#435369"/><path d="M1 15h12v-5" stroke="#dba655" fill="none"/></pattern>
+<clipPath id="screen"><rect x="10" y="10" width="200" height="410" rx="29"/></clipPath>
+<g id="shell"><rect y="13" width="220" height="430" rx="38" fill="url(#steel)"/><rect width="220" height="430" rx="38" fill="#080e1c" stroke="url(#steel)" stroke-width="4"/><rect x="87" y="432" width="46" height="6" rx="3" fill="#070c1a"/><path d="M43 435h34m66 0h34" stroke="#172134" stroke-width="5" stroke-dasharray="3 4"/></g></defs>
+<g class="guides" fill="none" stroke="#78caff" opacity=".52" stroke-dasharray="5 7"><path d="M345 24v176M535 120v175M47 201v175M239 300v175"/></g>
+<g class="part base"><g transform="matrix(.88 .43 -.69 .41 345 191)"><use href="#shell"/><rect x="11" y="11" width="198" height="408" rx="29" fill="#32415a"/><circle cx="110" cy="244" r="84" stroke="#aab7ca" stroke-width="8" fill="#141931"/><circle cx="110" cy="244" r="59" fill="none" stroke="#ac7240" stroke-width="15"/><rect x="25" y="355" width="170" height="43" rx="10" fill="#111825"/><path d="M33 377h62" stroke="#687384" stroke-width="15"/></g></g>
+<g class="part board"><g transform="matrix(.88 .43 -.69 .41 345 119)"><rect x="16" y="24" width="188" height="364" rx="21" fill="url(#chip)" stroke="#94abc8" stroke-width="3"/><rect x="23" y="132" width="141" height="253" rx="10" fill="#080b11" stroke="#8197b3" stroke-width="3"/><rect x="28" y="128" width="135" height="248" rx="8" fill="#222939"/><path d="M103 192l-32 62h26l-10 47 33-68H96Z" fill="#a7b5c9"/><path d="M55 330h78m-78 7h69m-69 7h78m-78 7h53" stroke="#778397" stroke-width="2"/><rect x="25" y="20" width="103" height="103" rx="22" fill="url(#steel)"/><g fill="url(#lens)" stroke="#111624" stroke-width="3"><circle cx="53" cy="48" r="21"/><circle cx="98" cy="72" r="21"/><circle cx="53" cy="95" r="21"/></g><rect x="137" y="38" width="58" height="64" rx="5" fill="url(#steel)"/><path d="M180 138v104l14 18v92" fill="none" stroke="#df9346" stroke-width="10"/></g></g>
+<g class="part display"><g transform="matrix(.88 .43 -.69 .41 345 17)"><use href="#shell"/><g clip-path="url(#screen)"><rect width="220" height="430" fill="url(#glass)"/><g fill="none" stroke="#92faff"><path d="M-60 130 Q170 320 245 40" opacity="0.18" stroke-width="1.0"/><path d="M-60 135 Q170 325 245 48" opacity="0.19899999999999998" stroke-width="1.055"/><path d="M-60 140 Q170 330 245 56" opacity="0.218" stroke-width="1.11"/><path d="M-60 145 Q170 335 245 64" opacity="0.237" stroke-width="1.165"/><path d="M-60 150 Q170 340 245 72" opacity="0.256" stroke-width="1.22"/><path d="M-60 155 Q170 345 245 80" opacity="0.275" stroke-width="1.275"/><path d="M-60 160 Q170 350 245 88" opacity="0.294" stroke-width="1.33"/><path d="M-60 165 Q170 355 245 96" opacity="0.313" stroke-width="1.385"/><path d="M-60 170 Q170 360 245 104" opacity="0.33199999999999996" stroke-width="1.44"/><path d="M-60 175 Q170 365 245 112" opacity="0.351" stroke-width="1.495"/><path d="M-60 180 Q170 370 245 120" opacity="0.37" stroke-width="1.55"/><path d="M-60 185 Q170 375 245 128" opacity="0.389" stroke-width="1.605"/><path d="M-60 190 Q170 380 245 136" opacity="0.408" stroke-width="1.6600000000000001"/><path d="M-60 195 Q170 385 245 144" opacity="0.427" stroke-width="1.7149999999999999"/><path d="M-60 200 Q170 390 245 152" opacity="0.446" stroke-width="1.77"/><path d="M-60 205 Q170 395 245 160" opacity="0.46499999999999997" stroke-width="1.825"/><path d="M-60 210 Q170 400 245 168" opacity="0.484" stroke-width="1.88"/><path d="M-60 215 Q170 405 245 176" opacity="0.503" stroke-width="1.935"/><path d="M-60 220 Q170 410 245 184" opacity="0.522" stroke-width="1.99"/><path d="M-60 225 Q170 415 245 192" opacity="0.5409999999999999" stroke-width="2.045"/><path d="M-60 230 Q170 420 245 200" opacity="0.56" stroke-width="2.1"/><path d="M-60 235 Q170 425 245 208" opacity="0.579" stroke-width="2.1550000000000002"/><path d="M-60 240 Q170 430 245 216" opacity="0.598" stroke-width="2.21"/><path d="M-60 245 Q170 435 245 224" opacity="0.617" stroke-width="2.2649999999999997"/><path d="M-60 250 Q170 440 245 232" opacity="0.6359999999999999" stroke-width="2.3200000000000003"/><path d="M-60 255 Q170 445 245 240" opacity="0.655" stroke-width="2.375"/><path d="M-60 260 Q170 450 245 248" opacity="0.6739999999999999" stroke-width="2.4299999999999997"/><path d="M-60 265 Q170 455 245 256" opacity="0.6930000000000001" stroke-width="2.4850000000000003"/><path d="M-60 270 Q170 460 245 264" opacity="0.712" stroke-width="2.54"/><path d="M-60 275 Q170 465 245 272" opacity="0.7309999999999999" stroke-width="2.5949999999999998"/><path d="M-60 280 Q170 470 245 280" opacity="0.75" stroke-width="2.65"/><path d="M-60 285 Q170 475 245 288" opacity="0.7689999999999999" stroke-width="2.705"/><path d="M-60 290 Q170 480 245 296" opacity="0.788" stroke-width="2.76"/><path d="M-60 295 Q170 485 245 304" opacity="0.8069999999999999" stroke-width="2.815"/></g><path d="M-10 0H170L0 392" fill="#fff" opacity=".1"/><rect x="76" y="17" width="68" height="16" rx="9" fill="#050714"/><rect x="75" y="408" width="70" height="4" rx="2" fill="white"/></g></g></g>
+<g class="guides" stroke="#8ae7ff" fill="none"><path d="M440 185h86l37-37h38M344 338h145l45 45h70M155 318H65l-41-41"/><g fill="#d3faff"><circle cx="440" cy="185" r="5"/><circle cx="344" cy="338" r="5"/><circle cx="155" cy="318" r="5"/></g></g></svg></button></section></header>
+<button class="whatsapp" aria-label="Falar com a VF Cell pelo WhatsApp" onclick="chat()"><svg width="32" height="32" viewBox="0 0 32 32" fill="white" aria-hidden="true"><path fill-rule="evenodd" d="M16 2a14 14 0 1 1-6.9 26.2L1.6 30.4l2.1-7.6A14 14 0 0 1 16 2Zm0 2.5a11.5 11.5 0 0 0-9.65 17.76l-1.27 4.56 4.5-1.28A11.5 11.5 0 1 0 16 4.5Z"/><path d="M10 9.4q.6-.6 1.8-.4.6 0 .9.8l1.4 3.2q.2.5-.3 1.1l-1.1 1.3q1.8 3.2 5.4 4.5l1.6-2q.3-.4 1-.1l3.2 1.5q.6.2.4 1.2-.3 2.6-3.8 3.1-4.1.2-9.1-4.8-5.8-6.1-1.4-9.4Z"/></svg></button>
+<main><section id="catalogo"><div class=row><h2>Celulares à venda</h2><button id="favFilter" aria-label="Mostrar apenas favoritos" aria-pressed="false" onclick="onlyFav=!onlyFav;render()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3.4 12.2 C-2 6.4 5.5-.1 10.4 4.6L12 6.2l1.6-1.6C18.5-.1 26 6.4 20.6 12.2Z"/></svg><span id="favCount">0</span></button><input type=search id=q placeholder="Buscar modelo…" aria-label="Buscar modelo"><select id=storage aria-label=Armazenamento></select><select id=order aria-label=Ordenar><option>Mais recentes<option>Menor preço<option>Maior preço</select></div><small id=demo></small><div id=grid></div></section></main><footer id="contato"><small>&copy; VF Cell. <span>Todos os direitos reservados.</span></small><a class="ig" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/vf_cell_016/" aria-label="Instagram da VF Cell, @vf_cell_016"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r=".6"/></svg></a><button id="entry" aria-label="Acesso restrito" onclick="login()"><svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></button></div></footer>
+<dialog id=box><button id=close onclick="box.close()" aria-label=Fechar>✕</button><div id=content></div></dialog>
+<script>
+const config={"apiKey": "AIzaSyBCGNzOBVwDy6GE6RoCLUF-0daZMQV-v9M", "authDomain": "vfcell.firebaseapp.com", "projectId": "vfcell", "storageBucket": "vfcell.firebasestorage.app", "messagingSenderId": "398206954017", "appId": "1:398206954017:web:e8b135faec4157c44c9160", "databaseURL": "https://vfcell-default-rtdb.firebaseio.com"}
+let state={list:[]},items=[],D,A,S,db,auth,bucket,stop,ready=false,adminRows=[],busy=false,selected=null
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+function show(html){content.innerHTML=html;box.showModal();box.scrollTop=0}
+async function loadState(){
+grid.textContent='Conectando ao catálogo…'
+const base='https://www.gstatic.com/firebasejs/11.0.1/firebase-'
+const [app,dbSdk,authSdk]=await Promise.all(['app','database','auth'].map(n=>import(base+n+'.js')))
+D=dbSdk;A=authSdk;
+const project=app.initializeApp(config)
+db=D.getDatabase(project);auth=A.initializeAuth(project,{persistence:A.inMemoryPersistence})
+D.onValue(D.ref(db,'.info/connected'),snap=>{ready=!!snap.val();demo.textContent=ready?'':'Sem conexão. Aguarde para ver o estoque atualizado.'})
+watch(false)
+}
+function watch(admin){
+stop?.()
+const root=D.ref(db,'catalogoVF/anuncios')
+stop=D.onValue(admin?root:D.query(root,D.orderByChild('sold'),D.equalTo(false)),snapshot=>{
+state.list=Object.entries(snapshot.val()||{}).map(([id,x])=>({...x,id})).filter(x=>typeof x.name==='string'&&typeof x.price==='number'&&Number.isInteger(x.gb)&&typeof x.photo==='string').sort((a,b)=>b.created-a.created)
+items=state.list.filter(x=>x.sold===false)
+const before=storage.value
+storage.innerHTML='<option value="">Memória</option>'+[...new Set(items.map(x=>x.gb))].sort((a,b)=>a-b).map(g=>'<option value="'+g+'">'+g+' GB</option>').join('')
+if(items.some(x=>String(x.gb)===before))storage.value=before
+render()
+if(admin&&unlocked&&document.getElementById('stockTitle'))panel()
+},()=>{grid.textContent='Catálogo indisponível. Fale com a loja pelo WhatsApp.';if(admin&&unlocked)box.close()})
+}
+let onlyFav=false
+const likes=new Set(JSON.parse(localStorage.getItem('vf-favs')||'[]'))
+function favorite(i){
+const id=items[i].id
+if(likes.has(id))likes.delete(id);else likes.add(id)
+try{localStorage.setItem('vf-favs',JSON.stringify([...likes]))}catch{}
+render()
+}
+function chat(){location.href='https://wa.me/5516988121080?text='+encodeURIComponent('Olá, VF Cell! Gostaria de falar com a equipe.')}
+function quote(i){
+show('<h2>Solicitar orçamento</h2><form id="request"><label>Serviço<select id="kind"><option>Outro problema</option><option>Tela quebrada</option><option>Bateria</option><option>Carregamento</option><option>Diagnóstico</option></select></label><label>Marca e modelo<input id="device" maxlength="80" placeholder="Ex.: Samsung Galaxy A54"></label><label>O que aconteceu?<textarea id="issue" rows="3" maxlength="500" placeholder="Descreva a falha ou os sinais que percebeu"></textarea></label><p>Você pode revisar a mensagem antes de enviar pelo WhatsApp.</p><button class="blue">Continuar no WhatsApp</button></form>')
+const form=document.getElementById('request')
+form.querySelector('select').selectedIndex=i
+form.onsubmit=e=>{e.preventDefault();const msg=['Olá, VF Cell! Quero pedir um orçamento.',...Array.from(form.querySelectorAll('select,input,textarea'),el=>el.value.trim()).filter(Boolean)].join('\n');location.href='https://wa.me/5516988121080?text='+encodeURIComponent(msg)}
+}
+function render(){
+favFilter.setAttribute('aria-pressed',onlyFav)
+favCount.textContent=items.filter(x=>likes.has(x.id)).length
+
+let list=items.filter(x=>(!onlyFav||likes.has(x.id))&&x.name.toLowerCase().includes(q.value.trim().toLowerCase())&&(!storage.value||storage.value==x.gb))
+if(order.selectedIndex)list.sort((a,b)=>(a.price-b.price)*(order.selectedIndex===1?1:-1))
+grid.innerHTML=list.map(x=>'<article onclick="details('+items.indexOf(x)+')"><button class="heart" aria-label="Favoritar '+esc(x.name)+'" aria-pressed="'+likes.has(x.id)+'" onclick="event.stopPropagation();favorite('+items.indexOf(x)+')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3.4 12.2 C-2 6.4 5.5-.1 10.4 4.6L12 6.2l1.6-1.6C18.5-.1 26 6.4 20.6 12.2Z"/></svg></button><small>'+(x.sample==null?'Disponível':'Exemplo')+'</small>'+card(x)+'<button>Ver detalhes</button></article>').join('')||(onlyFav?'<p>Nenhum favorito encontrado. Use o coração para salvar um modelo.</p>':'<p>Nenhum aparelho encontrado.</p>')}
+function picture(x){return x.photo}
+function card(x){return '<div class="shot"><img src="'+esc(picture(x))+'" alt="'+esc(x.name)+'"></div><h3>'+esc(x.name)+'</h3><p>'+x.gb+' GB · Seminovo</p><b>'+x.price.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+'</b>'}
+q.oninput=storage.onchange=order.onchange=render
+function details(i){let x=items[i];activeDetails=x;show(card(x)+'<p>'+esc(x.info)+'</p>'+(x.sample==null?'<button class=wa onclick="contact('+i+')">Tenho interesse</button>':''))}
+function contact(i){location.href='https://wa.me/5516988121080'+'?text='+encodeURIComponent('Olá, VF Cell! Tenho interesse '+(activeDetails?'no '+activeDetails.name+' '+activeDetails.gb+' GB, anúncio '+activeDetails.id.slice(0,6):'nos celulares seminovos.'))}
+async function derive(pin){
+const enc=new TextEncoder()
+const k=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits'])
+const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:enc.encode('5obK2Q5ksTdn1cb/hOxbMPbg')},k,256)
+return btoa(String.fromCharCode(...new Uint8Array(bits)))+'!a7Z'
+}
+let unlocked=false,activeDetails=null
+box.addEventListener('cancel',e=>{if(busy)e.preventDefault()})
+box.addEventListener('close',()=>{unlocked=false;content.replaceChildren();if(auth?.currentUser){watch(false);A.signOut(auth)}})
+function login(){
+if(!auth||!ready)return show('<h2>Acesso à loja</h2><p>Aguarde a conexão e tente novamente.</p>')
+show('<h2>Acesso à loja</h2><form id=access><label>Senha<input id=pin type=password inputmode=numeric required autocomplete=current-password autofocus></label><button class=blue>Entrar</button><p id=bad role=alert></p></form>')
+const f=document.getElementById('access'),btn=f.querySelector('button')
+f.onsubmit=async e=>{
+e.preventDefault()
+btn.disabled=true
+try{
+const password=await derive(f.querySelector('input').value)
+if(!f.isConnected||!box.open)return
+await A.signInWithEmailAndPassword(auth,'vfcellassistenciatecnica+catalogo@gmail.com',password)
+await D.get(D.ref(db,'catalogoVF/adminCheck'))
+if(!f.isConnected||!box.open)throw Error()
+unlocked=true;show('<p id=stockTitle>Carregando estoque…</p>');watch(true)
+}catch{await A.signOut(auth);if(f.isConnected)document.getElementById('bad').textContent='Não foi possível entrar. Confira a senha e a conexão.'}
+finally{btn.disabled=false}
+}}
+async function save(d){
+if(!unlocked||!auth?.currentUser)return login()
+if(busy||!ready)return alert('Aguarde a conexão ou o término da gravação.')
+const x=adminRows[d.toggle??d.remove??d.i]
+const id=x?.id||crypto.randomUUID()
+const ref=D.ref(db,'catalogoVF/anuncios/'+id)
+let record
+busy=true
+box.querySelectorAll('button').forEach(b=>b.disabled=true)
+try{
+if('remove' in d)record=null
+else if('toggle' in d)record={...x,sold:!x.sold}
+else{
+if(!d.name.trim()||!Number.isInteger(d.gb)||d.gb<1||!Number.isFinite(d.price)||d.price<=0)throw Error()
+record={name:d.name.trim(),gb:d.gb,price:d.price,info:d.info,photo:x?.photo,created:x?.created||Date.now(),sold:x?.sold||false}
+if(d.photo)record.photo=d.photo
+if(!record.photo)throw Error()
+}
+if(record){delete record.id;record.version=(x?.version||0)+1}
+const tx=await D.runTransaction(ref,current=>{
+if(x?current?.version!==x.version:current!=null)return
+return record
+},{applyLocally:false})
+if(!tx.committed)throw Error()
+
+if(unlocked)panel()
+}catch(err){
+alert('Não foi possível salvar. Confira a conexão, as permissões e se o anúncio mudou.')
+}finally{busy=false;box.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+function panel(){if(!unlocked)return login()
+adminRows=state.list.slice()
+const count=state.list.filter(x=>!x.sold&&x.sample==null).length
+show('<h2 id="stockTitle">Painel da loja</h2><p>As alterações são publicadas online.</p><button class=blue onclick="edit(-1)">Cadastrar aparelho</button>'+
+('')+
+'<h3>Estoque · '+count+' em venda</h3>'+
+(state.list.map((x,i)=>'<section class="stock"><div><img alt="" src="'+esc(picture(x))+'"><div><small>'+(x.sample!=null?'Exemplo':x.sold?'Vendido':'Disponível')+'</small><h3>'+esc(x.name)+' · '+x.gb+' GB</h3>'+x.price.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+'</div></div><div><button onclick="edit('+i+')">Editar</button><button class="danger" onclick="askDelete('+i+')">Excluir</button></div>'+(x.sample!=null?'':'<button onclick="save({toggle:'+i+'})">'+(x.sold?'Republicar':'Marcar como vendido')+'</button>')+'</section>').join('')||'<p>Catálogo vazio. Cadastre um aparelho para começar.</p>'))}
+function askDelete(i){
+if(!unlocked)return login()
+show('<h2>Confirmar exclusão</h2><p>'+(i<0?'Remover todos os exemplos? Seus anúncios serão mantidos.':'Excluir '+esc(adminRows[i].name)+' de '+adminRows[i].gb+' GB? Essa ação é permanente.')+'</p><button onclick="panel()">Cancelar</button><button class="danger" onclick="save('+(i<0?'{clearSamples:true}':'{remove:'+i+'}')+')">Confirmar exclusão</button>')}
+function edit(i){if(!unlocked)return login();let x=adminRows[i]||{}
+show('<h2>'+ (x.id?'Editar':'Novo aparelho')+'</h2>'+(x.sample!=null?'<p>Para transformar este exemplo em um anúncio real, escolha uma foto do aparelho e confira os dados.</p>':'')+'<form id=ad><label>Marca e modelo<input required name=model maxlength=80 value="'+esc(x.name)+'"></label><label>Memória (GB)<input required type=number min=1 name=gb value="'+esc(x.gb)+'"></label><label>Preço em reais<input required type=number step=.01 min=.01 name=price value="'+esc(x.price)+'"></label><label>Cor, bateria e sinais de uso<textarea rows=3 name=info maxlength=1500>'+esc(x.info)+'</textarea></label><label>Foto do aparelho<input type=file accept="image/*" name=file '+(x.id?'':'required')+'></label><img id=preview '+(x.id?'src="'+esc(picture(x))+'"':'style="display:none"')+'><button class=blue>'+(x.id?'Salvar alterações':'Publicar aparelho')+'</button></form>'+(x.id?'<button class="danger" onclick="askDelete('+i+')">Excluir aparelho</button>':'')+'<button onclick="panel()">Voltar ao estoque</button>')
+let photo
+ad.file.onchange=async()=>{photo=null;try{let pic=await createImageBitmap(ad.file.files[0]),c=document.createElement('canvas'),s=Math.min(1,960/Math.max(pic.width,pic.height));c.width=pic.width*s;c.height=pic.height*s;c.getContext('2d').drawImage(pic,0,0,c.width,c.height);let result;for(let k of [.78,.65,.5,.35,.24]){result=c.toDataURL('image/jpeg',k);if(result.length<215000)break}if(result.length>=215000)throw Error();preview.src=photo=result;preview.style.display='block'}catch{alert('Escolha uma foto JPG ou PNG.')}}
+ad.onsubmit=e=>{e.preventDefault();if(ad.file.files.length&&!photo)return alert('Aguarde a prévia da foto.');save({i,name:ad.model.value,gb:+ad.gb.value,price:+ad.price.value,info:ad.info.value,photo})}}
+
+const assembly=document.querySelector('.assembly')
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ assembly.classList.add('intro')
+ const finishIntro=()=>assembly.classList.remove('intro')
+ assembly.addEventListener('pointerdown',finishIntro,{once:true})
+ assembly.addEventListener('keydown',finishIntro,{once:true})
+ setTimeout(finishIntro,1900)
+ if('IntersectionObserver' in window){
+  const reveal=new IntersectionObserver(entries=>{
+   let n=0
+   for(const e of entries)if(e.isIntersecting){
+    e.target.style.setProperty('--delay',Math.min(n++,3)*70+'ms')
+    e.target.classList.add('reveal')
+    reveal.unobserve(e.target)
+   }
+  },{threshold:0.04})
+  new MutationObserver(()=>{
+   reveal.disconnect()
+   grid.querySelectorAll('article').forEach(el=>reveal.observe(el))
+  }).observe(grid,{childList:true})
+ }
+}
+loadState().catch(()=>grid.textContent='Não foi possível carregar. Atualize a página.')</script></html>
